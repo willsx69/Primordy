@@ -1,0 +1,156 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { Menu, X } from "lucide-react";
+import { motion, AnimatePresence, useReducedMotion } from "motion/react";
+import { Logo } from "@/components/ui/Logo";
+import { WhatsAppIcon } from "@/components/ui/icons";
+import { Container } from "@/components/ui/Container";
+import { siteConfig } from "@/config/site.config";
+import { montarLinkWhatsApp, mensagemContatoGeral } from "@/lib/whatsapp";
+import { cn } from "@/lib/utils";
+
+const ALTURA_HEADER = 68;
+
+export function Header() {
+  const [aberto, setAberto] = useState(false);
+  const [rolando, setRolando] = useState(false);
+  const reduz = useReducedMotion();
+  const refMenu = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const onScroll = () => setRolando(window.scrollY > 12);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setAberto(false);
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, []);
+
+  useEffect(() => {
+    // Trava o scroll do documento apenas com o menu mobile aberto.
+    document.body.style.overflow = aberto ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [aberto]);
+
+  const linkWhats = montarLinkWhatsApp(mensagemContatoGeral());
+
+  return (
+    <header
+      className={cn(
+        "fixed inset-x-0 top-0 z-50 border-b transition-colors duration-200",
+        rolando
+          ? "border-pedra/40 bg-pergaminho/90 backdrop-blur-md"
+          : "border-transparent bg-pergaminho/60 backdrop-blur-sm",
+      )}
+      style={{ height: ALTURA_HEADER }}
+    >
+      <Container className="flex h-full items-center justify-between">
+        <a
+          href="#inicio"
+          className="flex min-h-[44px] items-center rounded-[3px] focus-visible:outline-2"
+          aria-label={`${siteConfig.marca.nome} — início`}
+        >
+          <Logo />
+        </a>
+
+        <nav aria-label="Navegação principal" className="hidden md:block">
+          <ul className="flex items-center gap-7">
+            {siteConfig.navegacao.map((item) => (
+              <li key={item.href}>
+                <a
+                  href={item.href}
+                  className="group relative py-2 text-[13px] font-medium tracking-wide text-mineral/75 transition-colors hover:text-mineral"
+                >
+                  {item.rotulo}
+                  <span className="absolute inset-x-0 -bottom-px h-px origin-left scale-x-0 bg-terracota transition-transform duration-200 group-hover:scale-x-100" />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <div className="flex items-center gap-2">
+          <a
+            href={linkWhats}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Falar com a PRIMORDY pelo WhatsApp"
+            className="hidden items-center justify-center rounded-full border border-fossil/40 p-2.5 text-fossil transition-colors hover:bg-fossil hover:text-osso sm:inline-flex"
+          >
+            <WhatsAppIcon className="size-[18px]" />
+          </a>
+
+          <button
+            type="button"
+            onClick={() => setAberto((v) => !v)}
+            aria-label={aberto ? "Fechar menu" : "Abrir menu"}
+            aria-expanded={aberto}
+            aria-controls="menu-mobile"
+            className="inline-flex size-11 items-center justify-center rounded-[3px] border border-pedra/50 text-mineral transition-colors hover:border-terracota hover:text-terracota md:hidden"
+          >
+            {aberto ? <X className="size-5" /> : <Menu className="size-5" />}
+          </button>
+        </div>
+      </Container>
+
+      {/* Menu mobile — painel em tela cheia abaixo do header */}
+      <AnimatePresence initial={false}>
+        {aberto && (
+          <motion.div
+            id="menu-mobile"
+            ref={refMenu}
+            className="absolute inset-x-0 top-full origin-top border-b border-pedra/40 bg-pergaminho md:hidden"
+            style={{ height: `calc(100dvh - ${ALTURA_HEADER}px)` }}
+            initial={reduz ? { opacity: 0 } : { opacity: 0, y: -8 }}
+            animate={reduz ? { opacity: 1 } : { opacity: 1, y: 0 }}
+            exit={reduz ? { opacity: 0 } : { opacity: 0, y: -8 }}
+            transition={{ duration: 0.25, ease: [0.22, 0.61, 0.36, 1] }}
+          >
+            <Container className="flex h-full flex-col pt-6">
+              <nav aria-label="Navegação principal (móvel)">
+                <ul className="flex flex-col divide-y divide-pedra/30 border-y border-pedra/30">
+                  {siteConfig.navegacao.map((item) => (
+                    <li key={item.href}>
+                      <a
+                        href={item.href}
+                        onClick={() => setAberto(false)}
+                        className="flex min-h-[52px] items-center justify-between py-3 font-display text-2xl text-ancestral transition-colors hover:text-terracota"
+                      >
+                        {item.rotulo}
+                        <span className="catalogo text-pedra">↗</span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+
+              <a
+                href={linkWhats}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setAberto(false)}
+                className="mt-8 inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-[3px] bg-fossil px-6 text-[13px] font-semibold uppercase tracking-[0.14em] text-osso"
+              >
+                <WhatsAppIcon className="size-5" />
+                Falar no WhatsApp
+              </a>
+
+              <p className="eyebrow mt-auto pb-8 text-pedra">
+                {siteConfig.marca.frase}
+              </p>
+            </Container>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </header>
+  );
+}

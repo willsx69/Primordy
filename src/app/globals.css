@@ -1,0 +1,204 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ============================================================
+   PRIMORDY — Arquivo de Mundos Antigos
+   Tokens de identidade (Tailwind v4 → variáveis CSS em :root)
+
+   Distribuição visual planejada:
+   - 60% Pergaminho (#F2E8D0) e Osso (#E6DDC9)
+   - 30% Preto Mineral, Marrom Ancestral, Verde Fóssil, Pedra
+   - 10% Terracota e Âmbar (destes e ações)
+   ============================================================ */
+
+@theme {
+  --color-pergaminho: #f2e8d0;
+  --color-mineral: #211c18;
+  --color-osso: #e6ddc9;
+  --color-ancestral: #5c3d2a;
+  --color-fossil: #4a5a3c;
+  --color-terracota: #a94f2f;
+  --color-ambar: #c8861a;
+  --color-pedra: #8c8576;
+}
+
+/* Tipografia — famílias definidas via next/font no layout.tsx */
+@theme inline {
+  --font-display: var(--font-cormorant), "Cormorant Garamond", ui-serif, Georgia, serif;
+  --font-sans: var(--font-source-sans), "Source Sans 3", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), "IBM Plex Mono", ui-monospace, monospace;
+  --font-heading: var(--font-cormorant), "Cormorant Garamond", ui-serif, Georgia, serif;
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    /* compensa o header fixo nas âncoras */
+    scroll-padding-top: 88px;
+    @apply font-sans;
+  }
+
+  body {
+    background-color: var(--color-pergaminho);
+    color: var(--color-mineral);
+    font-family: var(--font-source-sans);
+    @apply bg-background text-foreground;
+  }
+
+  /* Textura de papel sutil (grão fotográfico), opacidade ≤ 10%. */
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 2147483000;
+    pointer-events: none;
+    opacity: 0.04;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23p)'/%3E%3C/svg%3E");
+  }
+
+  ::selection {
+    background-color: color-mix(in srgb, var(--color-ambar) 35%, transparent);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-terracota);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+  * {
+    @apply border-border outline-ring/50;
+  }
+}
+
+/* ============================================================
+   Utilitários editoriais
+   ============================================================ */
+
+@layer components {
+  /* Pequenos rótulos de arquivo: caixa alta, entreletra larga. */
+  .eyebrow {
+    @apply font-mono text-[11px] uppercase tracking-[0.22em] text-mineral/55;
+  }
+
+  /* Numeração de catálogo (código de kit, etiqueta de prancha). */
+  .catalogo {
+    @apply font-mono text-[10px] uppercase tracking-[0.18em];
+  }
+
+  /* Linha divisória fina de arquivo. */
+  .linha-historica {
+    border-top: 1px solid color-mix(in srgb, var(--color-pedra) 45%, transparent);
+  }
+}
+
+@layer utilities {
+  /* Oculta a barra de rolagem mantendo o scroll (touch/wheel/teclado). */
+  .no-scrollbar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* ============================================================
+   Ponte de tema shadcn ⇄ PRIMORDY
+   Os componentes shadcn herdam a identidade da marca através
+   destes tokens — sem re-estilização individual.
+   ============================================================ */
+
+:root {
+  /* superfícies: Pergaminho / Osso */
+  --background: #f2e8d0;
+  --foreground: #211c18;
+  --card: #e6ddc9;
+  --card-foreground: #211c18;
+  --popover: #f6efdd;
+  --popover-foreground: #211c18;
+
+  /* ações: Terracota */
+  --primary: #a94f2f;
+  --primary-foreground: #f6efdd;
+
+  /* secundário: Osso / Marrom Ancestral */
+  --secondary: #e6ddc9;
+  --secondary-foreground: #5c3d2a;
+
+  /* textos suavizados (Pedra escurecida — contraste AA) */
+  --muted: #e6ddc9;
+  --muted-foreground: #6e6759;
+  --accent: #f6efdd;
+  --accent-foreground: #5c3d2a;
+
+  /* alerta */
+  --destructive: #8f411f;
+
+  /* linhas e anéis */
+  --border: #cfc5ac;
+  --input: #b8ad92;
+  --ring: #a94f2f;
+
+  /* pigmentos do acervo */
+  --chart-1: #c8861a;
+  --chart-2: #4a5a3c;
+  --chart-3: #5c3d2a;
+  --chart-4: #a94f2f;
+  --chart-5: #8c8576;
+
+  /* cantos de arquivo — angulares */
+  --radius: 0.25rem;
+}
