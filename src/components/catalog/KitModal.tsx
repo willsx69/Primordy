@@ -1,10 +1,10 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import Image from "next/image";
 import { X } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import { KitVisual } from "@/components/catalog/KitVisual";
+import { FotoKit } from "@/components/catalog/FotoKit";
 import { StatusBadge } from "@/components/ui/StatusBadge";
 import { WhatsAppIcon } from "@/components/ui/icons";
 import {
@@ -142,12 +142,10 @@ export function KitModal({ kit, colecao, aoFechar }: KitModalProps) {
                   {imagens.map((img, i) => (
                     <CarouselItem key={img.src + i}>
                       <div className="relative aspect-[4/5] overflow-hidden border border-pedra/45 bg-osso">
-                        <Image
+                        <FotoKit
                           src={img.src}
                           alt={img.alt}
-                          fill
                           sizes="(min-width: 768px) 340px, 92vw"
-                          className="object-cover"
                         />
                       </div>
                       <p className="catalogo mt-2 text-center text-pedra">

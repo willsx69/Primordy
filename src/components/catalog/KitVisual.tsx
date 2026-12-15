@@ -1,5 +1,7 @@
-import Image from "next/image";
+"use client";
+
 import { Prancha } from "@/components/ui/Prancha";
+import { FotoKit } from "@/components/catalog/FotoKit";
 import type { Kit } from "@/types/catalog";
 import { cn } from "@/lib/utils";
 
@@ -32,13 +34,11 @@ export function KitVisual({
           className,
         )}
       >
-        <Image
+        <FotoKit
           src={imagem.src}
           alt={imagem.alt}
-          fill
           sizes={sizes}
-          priority={prioridade}
-          className="object-cover"
+          prioridade={prioridade}
         />
       </div>
     );
