@@ -290,7 +290,16 @@ export function MonteSeuKit() {
       orcamento: estado.orcamento || undefined,
     });
 
-    window.open(montarLinkWhatsApp(mensagem), "_blank", "noopener,noreferrer");
+    // Âncora real + click(): mesmo caminho dos demais botões do site.
+    // window.open com "noopener,noreferrer" faz o Chrome tratar o deep link
+    // do wa.me como partilha genérica — a mensagem não chegava pré-preenchida.
+    const link = document.createElement("a");
+    link.href = montarLinkWhatsApp(mensagem);
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
 
     toast.success("Ficha gerada", {
       description:
