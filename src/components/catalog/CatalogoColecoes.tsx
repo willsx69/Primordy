@@ -81,13 +81,13 @@ export function CatalogoColecoes() {
           <TabsList
             variant="line"
             aria-label="Filtrar kits por tema"
-            className="no-scrollbar h-auto w-full justify-start gap-1 overflow-x-auto rounded-none border-b border-pedra/40 bg-transparent p-0"
+            className="no-scrollbar h-auto w-full flex-wrap justify-start gap-1 rounded-none border-b border-pedra/40 bg-transparent p-0 group-data-horizontal/tabs:h-auto"
           >
             {opcoesFiltro.map((opcao) => (
               <TabsTrigger
                 key={opcao.value}
                 value={opcao.value}
-                className="catalogo h-11 shrink-0 rounded-none border-0 px-4 text-ancestral/60 after:bottom-0 after:h-px after:bg-terracota data-active:text-terracota data-active:shadow-none data-active:after:opacity-100"
+                className="catalogo h-11 flex-none shrink-0 rounded-none border-0 px-4 text-ancestral/60 group-data-horizontal/tabs:after:bottom-0 group-data-horizontal/tabs:after:h-px after:bg-terracota data-active:text-terracota data-active:shadow-none data-active:after:opacity-100"
               >
                 {opcao.rotulo}
                 {opcao.value !== TODOS && (
