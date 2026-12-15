@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { AlertCircle, Check, ClipboardList } from "lucide-react";
 import { toast } from "sonner";
 import { Container } from "@/components/ui/Container";
@@ -19,6 +19,7 @@ import {
   montarLinkWhatsApp,
 } from "@/lib/whatsapp";
 import { cn } from "@/lib/utils";
+import { JanelaDeslizante } from "@/lib/rateLimit";
 import { FichaResumo, type EstadoFicha } from "@/components/kitbuilder/FichaResumo";
 
 /* ────────────────────────────────────────────────────────── */
@@ -53,6 +54,12 @@ const ROTULO_CAMPO: Record<CampoObrigatorio, string> = {
   itens: "chip-item-0",
   quantidade: "campo-quantidade",
 };
+
+/* ── Rate limit do envio ─────────────────────────────────────
+ * Site estático: o limite é por aba/sessão, no cliente.
+ * Máx. 3 fichas por minuto, com 15s de intervalo mínimo entre
+ * disparos — evita spam de abas do WhatsApp no atendimento. */
+const LIMITE_ENVIO = { maximo: 3, janelaMs: 60_000, intervaloMinimoMs: 15_000 };
 
 /* ────────────────────────────────────────────────────────── */
 
@@ -186,12 +193,25 @@ const inputBase =
 /**
  * "Monte seu arquivo" — formulário de personalização com resumo dinâmico.
  * Sem checkout: gera uma ficha e abre o WhatsApp com a mensagem pronta.
+ * Envios protegidos por rate limit em janela deslizante (ver lib/rateLimit).
  */
 export function MonteSeuKit() {
   const [estado, setEstado] = useState<EstadoFormulario>(ESTADO_INICIAL);
   const [erros, setErros] = useState<Erros>({});
   const [abriu, setAbriu] = useState(false);
+  const [cooldown, setCooldown] = useState(0);
   const timerRef = useRef<number | null>(null);
+  const [limitador] = useState(() => new JanelaDeslizante(LIMITE_ENVIO));
+
+  /* Contagem regressiva do rate limit — decrementa a cada segundo. */
+  const temCooldown = cooldown > 0;
+  useEffect(() => {
+    if (!temCooldown) return;
+    const id = window.setInterval(() => {
+      setCooldown((s) => (s <= 1 ? 0 : s - 1));
+    }, 1000);
+    return () => window.clearInterval(id);
+  }, [temCooldown]);
 
   const temFaixas = siteConfig.faixasDeOrcamento.length > 0;
 
@@ -261,6 +281,18 @@ export function MonteSeuKit() {
       return;
     }
 
+    // Rate limit: bloqueia disparos em série do deep link do WhatsApp.
+    const limite = limitador.tentar();
+    if (!limite.liberado) {
+      const seg = Math.ceil(limite.esperaMs / 1000);
+      setCooldown(seg);
+      toast.error("Calma aí — muitas fichas em sequência", {
+        description: `Aguarde ${seg}s antes de gerar outra ficha.`,
+        duration: 5000,
+      });
+      return;
+    }
+
     const temaFinal =
       estado.tema === "Outro" && estado.temaOutro.trim()
         ? `Outro — ${estado.temaOutro.trim()}`
@@ -301,6 +333,9 @@ export function MonteSeuKit() {
     link.click();
     link.remove();
 
+    // Botão entra em contagem até o próximo disparo permitido pela janela.
+    setCooldown(limitador.esperaAtual());
+
     toast.success("Ficha gerada", {
       description:
         "O WhatsApp abriu com a mensagem pronta — é só enviar ao atendimento.",
@@ -311,6 +346,14 @@ export function MonteSeuKit() {
     if (timerRef.current) window.clearTimeout(timerRef.current);
     timerRef.current = window.setTimeout(() => setAbriu(false), 6000);
   };
+
+  // Limpa o timer do aviso "ficha gerada" ao desmontar.
+  useEffect(
+    () => () => {
+      if (timerRef.current) window.clearTimeout(timerRef.current);
+    },
+    [],
+  );
 
   return (
     <section
@@ -592,10 +635,11 @@ export function MonteSeuKit() {
               <div>
                 <button
                   type="submit"
-                  className="inline-flex min-h-[52px] w-full items-center justify-center gap-3 rounded-[3px] bg-terracota px-8 text-[13px] font-semibold uppercase tracking-[0.14em] text-osso transition-all duration-200 hover:bg-[#8f411f] active:translate-y-px sm:w-auto"
+                  disabled={cooldown > 0}
+                  className="inline-flex min-h-[52px] w-full items-center justify-center gap-3 rounded-[3px] bg-terracota px-8 text-[13px] font-semibold uppercase tracking-[0.14em] text-osso transition-all duration-200 hover:bg-[#8f411f] active:translate-y-px disabled:cursor-not-allowed disabled:opacity-55 disabled:hover:bg-terracota sm:w-auto"
                 >
                   <WhatsAppIcon className="size-5" />
-                  Solicitar orçamento
+                  {cooldown > 0 ? `Aguarde ${cooldown}s` : "Solicitar orçamento"}
                 </button>
 
                 <p
