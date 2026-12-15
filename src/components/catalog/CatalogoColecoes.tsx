@@ -87,7 +87,7 @@ export function CatalogoColecoes() {
               <TabsTrigger
                 key={opcao.value}
                 value={opcao.value}
-                className="catalogo h-11 flex-none shrink-0 rounded-none border-0 px-4 text-ancestral/60 group-data-horizontal/tabs:after:bottom-0 group-data-horizontal/tabs:after:h-px after:bg-terracota data-active:text-terracota data-active:shadow-none data-active:after:opacity-100"
+                className="catalogo h-11 shrink-0 rounded-none border-0 px-4 text-[11px] text-ancestral/60 group-data-horizontal/tabs:after:bottom-0 group-data-horizontal/tabs:after:h-px after:bg-terracota data-active:text-terracota data-active:shadow-none data-active:after:opacity-100"
               >
                 {opcao.rotulo}
                 {opcao.value !== TODOS && (

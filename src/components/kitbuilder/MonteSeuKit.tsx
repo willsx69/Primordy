@@ -15,8 +15,10 @@ import {
 } from "@/data/formulario";
 import { siteConfig } from "@/config/site.config";
 import {
+  copiarParaAreaDeTransferencia,
   mensagemKitPersonalizado,
   montarLinkWhatsApp,
+  montarLinkWhatsAppContato,
 } from "@/lib/whatsapp";
 import { cn } from "@/lib/utils";
 import { JanelaDeslizante } from "@/lib/rateLimit";
@@ -199,6 +201,7 @@ export function MonteSeuKit() {
   const [estado, setEstado] = useState<EstadoFormulario>(ESTADO_INICIAL);
   const [erros, setErros] = useState<Erros>({});
   const [abriu, setAbriu] = useState(false);
+  const [copiouUltimoEnvio, setCopiouUltimoEnvio] = useState(true);
   const [cooldown, setCooldown] = useState(0);
   const timerRef = useRef<number | null>(null);
   const [limitador] = useState(() => new JanelaDeslizante(LIMITE_ENVIO));
@@ -270,7 +273,7 @@ export function MonteSeuKit() {
     [estado],
   );
 
-  const aoSubmeter = (e: React.FormEvent) => {
+  const aoSubmeter = async (e: React.FormEvent) => {
     e.preventDefault();
     const novos = valida();
     setErros(novos);
@@ -322,11 +325,19 @@ export function MonteSeuKit() {
       orcamento: estado.orcamento || undefined,
     });
 
+    // Ficha vai para a área de transferência e a conversa abre com a URL
+    // limpa (sem o texto codificado na barra). Se a cópia falhar (permissão
+    // negada, contexto inseguro), cai no deep link tradicional com ?text=
+    // para que a mensagem nunca se perca.
+    const copiou = await copiarParaAreaDeTransferencia(mensagem);
+
     // Âncora real + click(): mesmo caminho dos demais botões do site.
     // window.open com "noopener,noreferrer" faz o Chrome tratar o deep link
     // do wa.me como partilha genérica — a mensagem não chegava pré-preenchida.
     const link = document.createElement("a");
-    link.href = montarLinkWhatsApp(mensagem);
+    link.href = copiou
+      ? montarLinkWhatsAppContato()
+      : montarLinkWhatsApp(mensagem);
     link.target = "_blank";
     link.rel = "noopener noreferrer";
     document.body.appendChild(link);
@@ -336,9 +347,11 @@ export function MonteSeuKit() {
     // Botão entra em contagem até o próximo disparo permitido pela janela.
     setCooldown(limitador.esperaAtual());
 
-    toast.success("Ficha gerada", {
-      description:
-        "O WhatsApp abriu com a mensagem pronta — é só enviar ao atendimento.",
+    setCopiouUltimoEnvio(copiou);
+    toast.success(copiou ? "Ficha copiada" : "Ficha gerada", {
+      description: copiou
+        ? "A conversa abriu com a URL limpa — é só colar (Ctrl+V) e enviar ao atendimento."
+        : "O WhatsApp abriu com a mensagem pronta — é só enviar ao atendimento.",
       duration: 6000,
     });
 
@@ -651,7 +664,9 @@ export function MonteSeuKit() {
                   )}
                 >
                   <ClipboardList className="size-4" aria-hidden="true" />
-                  Ficha gerada — abrindo o WhatsApp com a mensagem pronta.
+                  {copiouUltimoEnvio
+                    ? "Ficha copiada — é só colar e enviar na conversa."
+                    : "Ficha gerada — abrindo o WhatsApp com a mensagem pronta."}
                 </p>
               </div>
             </form>

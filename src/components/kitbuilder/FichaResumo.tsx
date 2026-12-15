@@ -167,8 +167,8 @@ export function FichaResumo({ estado, prontaEnvio }: FichaResumoProps) {
         {/* Carimbo de prontidão — microinteração de catalogação */}
         <div className="mt-5 flex items-center justify-between gap-4">
           <p className="max-w-[240px] text-[12px] leading-relaxed text-mineral/55">
-            Nada é enviado automaticamente — a ficha vira uma mensagem pronta no
-            WhatsApp, sem checkout nem pagamento.
+            Nada é enviado automaticamente — a ficha é copiada para ser colada
+            no WhatsApp, com a URL da conversa limpa, sem checkout nem pagamento.
           </p>
           <span
             aria-hidden="true"

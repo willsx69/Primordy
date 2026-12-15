@@ -29,6 +29,28 @@ export function montarLinkWhatsApp(mensagem: string): string {
   return `${base}?text=${texto}`;
 }
 
+/**
+ * URL de contato sem mensagem — abre a conversa com a URL limpa.
+ * Usada quando a ficha vai para a área de transferência em vez da URL.
+ */
+export function montarLinkWhatsAppContato(): string {
+  const numero = siteConfig.whatsappNumero;
+  return numero ? `https://wa.me/${numero}` : "https://api.whatsapp.com/send";
+}
+
+/** Copia texto para a área de transferência; false se indisponível/negado. */
+export async function copiarParaAreaDeTransferencia(
+  texto: string,
+): Promise<boolean> {
+  try {
+    if (typeof navigator === "undefined" || !navigator.clipboard) return false;
+    await navigator.clipboard.writeText(texto);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 /** Identificação canônica do kit para as mensagens: Col. 01 · Kit 001. */
 function idKit(kit: Kit): string {
   return `${kit.colecao} · Kit ${kit.codigo}`;
