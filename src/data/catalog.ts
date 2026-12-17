@@ -30,6 +30,12 @@ export const colecoes: Colecao[] = [
           "Estratos do Tempo percorre a leitura das eras geológicas — do Precambriano ao presente — como quem folheia um corte de rocha. Cada peça do kit registra uma camada da história física do planeta.",
         status: "sob_consulta",
         motivo: "estratos",
+        imagens: [
+          {
+            src: "/Kit_01_Estratos_do_Tempo.svg",
+            alt: "Arte do kit Estratos do Tempo — camadas geológicas em papelaria de arquivo",
+          },
+        ],
         temas: ["Fósseis","Paleontologia"],
         legenda: "Estratigrafia",
       },
@@ -43,6 +49,12 @@ export const colecoes: Colecao[] = [
           "O Império dos Gigantes é dedicado aos saurópodes e aos demais colossos do Mesozoico: ossadas, pegadas e proporções que desafiam a imaginação, reunidas num arquivo de papel.",
         status: "sob_consulta",
         motivo: "dente",
+        imagens: [
+          {
+            src: "/Kit_02_O_Imperio_dos_Gigantes.svg",
+            alt: "Arte do kit O Império dos Gigantes — saurópodes do Mesozoico",
+          },
+        ],
         temas: ["Fósseis","Paleontologia"],
         legenda: "Megafauna do Mesozoico",
       },
@@ -56,6 +68,12 @@ export const colecoes: Colecao[] = [
           "Muito antes de existir como ideia, o território brasileiro já guardava vida em suas rochas. Este arquivo reúne fauna fóssil nacional, vegetação ancestral e a memória geológica do país profundo.",
         status: "sob_consulta",
         motivo: "petroglifo",
+        imagens: [
+          {
+            src: "/Kit_03_Antes_do_Brasil_Existir.svg",
+            alt: "Arte do kit Antes do Brasil Existir — pré-história brasileira",
+          },
+        ],
         temas: ["Fósseis","Paleontologia","Folclore"],
         legenda: "Pré-história brasileira",
       },
@@ -69,6 +87,12 @@ export const colecoes: Colecao[] = [
           "Abismo Primordial descende aos mares antigos onde a vida ganhou forma — do plâncton primordial aos organismos abissais — em papéis de tons profundos e fichas de espécies extintas.",
         status: "sob_consulta",
         motivo: "trilobita",
+        imagens: [
+          {
+            src: "/Kit_04_Abismo_Primordial.svg",
+            alt: "Arte do kit Abismo Primordial — criaturas das fossas marinhas antigas",
+          },
+        ],
         temas: ["Fósseis","Paleontologia"],
         legenda: "Vida marinha ancestral",
       },
@@ -82,6 +106,12 @@ export const colecoes: Colecao[] = [
           "O Herbário das Eras Perdidas prensa folhas, samambaias gigantes e flores antigas como um botânico do passado: fichas ilustradas, papéis decorativos e a delicadeza da flora fóssil.",
         status: "sob_consulta",
         motivo: "samambaia",
+        imagens: [
+          {
+            src: "/Kit_05_Herbario_das_Eras_Perdidas.svg",
+            alt: "Arte do kit Herbário das Eras Perdidas — paleobotânica em papel",
+          },
+        ],
         temas: ["Fósseis","Paleontologia"],
         legenda: "Paleobotânica",
       },
@@ -95,6 +125,12 @@ export const colecoes: Colecao[] = [
           "E se os dragões fossem catalogados como espécies reais? Draconis trata o mito com rigor de museu: fichas anatômicas, asas membranosas e a ictiologia imaginária das criaturas aladas.",
         status: "sob_consulta",
         motivo: "cranio",
+        imagens: [
+          {
+            src: "/Kit_06_Draconis_Anatomia_do_Mito.svg",
+            alt: "Arte do kit Draconis: Anatomia do Mito — dragões catalogados como espécie",
+          },
+        ],
         temas: ["Mitologia","Fantasia"],
         legenda: "Dracologia",
       },
@@ -108,6 +144,12 @@ export const colecoes: Colecao[] = [
           "Bestiae Antiquae reúne as criaturas que habitaram mapas, templos e epopeias da Antiguidade — hidras, quimeras e serpentes marinhas — num arquivo de bestiário clássico.",
         status: "sob_consulta",
         motivo: "serpente",
+        imagens: [
+          {
+            src: "/Kit_07_Bestiae_Antiquae.svg",
+            alt: "Arte do kit Bestiae Antiquae — bestiário greco-romano",
+          },
+        ],
         temas: ["Mitologia","Fantasia"],
         legenda: "Bestiário antigo",
       },
@@ -121,6 +163,12 @@ export const colecoes: Colecao[] = [
           "Inspirado nos textos funerários do Egito antigo, este arquivo acompanha a jornada da alma: guardiões, sinais sagrados e a poética da preservação eterna em papelaria de tom papiráceo.",
         status: "sob_consulta",
         motivo: "ankh",
+        imagens: [
+          {
+            src: "/Kit_08_O_Livro_dos_Mortos.svg",
+            alt: "Arte do kit O Livro dos Mortos — escatologia egípcia",
+          },
+        ],
         temas: ["Mitologia","Civilizações antigas"],
         legenda: "Escatologia egípcia",
       },
@@ -134,6 +182,12 @@ export const colecoes: Colecao[] = [
           "Codex Medievalis reencanta o manuscrito medieval: iniciais iluminadas, pergaminho de cor e as crônicas de um reino que só sobreviveu em tinta — traduzidas para papelaria colecionável.",
         status: "sob_consulta",
         motivo: "scriptorium",
+        imagens: [
+          {
+            src: "/Kit_09_Codex_Medievalis.svg",
+            alt: "Arte do kit Codex Medievalis — manuscrito medieval",
+          },
+        ],
         temas: ["Civilizações antigas","Fantasia"],
         legenda: "Codicologia",
       },
@@ -147,6 +201,12 @@ export const colecoes: Colecao[] = [
           "Yōkai é o registro de um museu invisível: espíritos domésticos, sombras gentis e criaturas metamorfas do folclore japonês, arquivadas com a paciência de quem cataloga o que não se vê.",
         status: "sob_consulta",
         motivo: "torii",
+        imagens: [
+          {
+            src: "/Kit_10_Yokai.svg",
+            alt: "Arte do kit Yōkai — criaturas do folclore japonês",
+          },
+        ],
         temas: ["Folclore","Fantasia"],
         legenda: "Folclore japonês",
       },

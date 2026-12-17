@@ -1,6 +1,7 @@
+import Image from "next/image";
 import { Botao } from "@/components/ui/Botao";
 import { Container } from "@/components/ui/Container";
-import { KitVisual } from "@/components/catalog/KitVisual";
+import { FotoKit } from "@/components/catalog/FotoKit";
 import { WhatsAppIcon } from "@/components/ui/icons";
 import { colecaoAtual, kitDestaque } from "@/data/catalog";
 import { montarLinkWhatsApp, mensagemContatoGeral } from "@/lib/whatsapp";
@@ -10,8 +11,26 @@ export function Hero() {
   const whats = montarLinkWhatsApp(mensagemContatoGeral());
 
   return (
-    <section id="inicio" aria-label="Apresentação" className="pt-28 lg:pt-36">
-      <Container tamanho="ampla">
+    <section
+      id="inicio"
+      aria-label="Apresentação"
+      className="relative isolate overflow-hidden pt-28 lg:pt-36"
+    >
+      {/* Fundo — tempestade de areia com raptor alado, velado em pergaminho */}
+      <Image
+        src="/tempestade-de-areia-raptor.png"
+        alt=""
+        aria-hidden="true"
+        fill
+        priority
+        sizes="100vw"
+        className="object-cover object-[20%_45%] lg:object-center"
+      />
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 bg-gradient-to-b from-pergaminho/85 via-pergaminho/65 to-pergaminho lg:from-pergaminho/75 lg:via-pergaminho/55"
+      />
+      <Container tamanho="ampla" className="relative">
         <div className="grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
           {/* Coluna editorial */}
           <div>
@@ -69,16 +88,31 @@ export function Hero() {
             </div>
           </div>
 
-          {/* Vitrine — kit em destaque (mobile: título primeiro, foto abaixo) */}
+          {/* Vitrine — arte oficial da coleção (mobile: título primeiro, foto abaixo) */}
           <div className="relative">
             <div className="relative mx-auto max-w-[420px]">
               <span
                 aria-hidden="true"
                 className="absolute -inset-3 border border-pedra/30"
               />
-              <KitVisual kit={kitDestaque!} prioridade />
-              <span className="catalogo absolute -left-3 top-1/2 hidden -translate-y-1/2 -rotate-90 bg-pergaminho px-2 text-pedra lg:block">
-                Prancha 001 — Destaque
+              <div className="relative isolate aspect-[4/5] overflow-hidden border border-pedra/45 bg-osso">
+                <FotoKit
+                  src="/Hero_PRIMORDY_4x5.svg"
+                  alt={`Arte da ${colecaoAtual?.titulo} — destaque ${kitDestaque?.nome}`}
+                  sizes="(min-width: 1024px) 420px, 92vw"
+                  prioridade
+                />
+                {/* Véu quente — harmoniza o fundo cinza da foto com o pergaminho */}
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 bg-ambar/10 mix-blend-multiply"
+                />
+              </div>
+              {/* Etiqueta ancorada na moldura: wrapper 0×0 na borda, texto gira ao redor dela */}
+              <span className="absolute -left-3 top-1/2 hidden size-0 -translate-y-1/2 lg:block">
+                <span className="catalogo absolute left-0 top-0 block -translate-x-1/2 -translate-y-1/2 -rotate-90 whitespace-nowrap bg-pergaminho px-2 text-mineral/70">
+                  Prancha 001 — Destaque
+                </span>
               </span>
             </div>
           </div>
