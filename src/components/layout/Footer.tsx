@@ -81,11 +81,21 @@ export async function Footer() {
           </div>
         </div>
 
-        {/* Aviso + copyright */}
+        {/* Aviso + LGPD + copyright */}
         <div className="linha-historica mt-12 flex flex-col gap-4 pt-7 sm:flex-row sm:items-center sm:justify-between">
-          <p className="max-w-md text-xs leading-relaxed text-mineral/60">
-            Pedidos e orçamentos são feitos pelo atendimento via WhatsApp.
-          </p>
+          <div className="max-w-md space-y-2">
+            <p className="text-xs leading-relaxed text-mineral/60">
+              Pedidos e orçamentos são feitos pelo atendimento via WhatsApp.
+            </p>
+            <p className="text-xs leading-relaxed text-mineral/50">
+              Este site não coleta dados pessoais nem instala cookies de
+              rastreamento; a conversa no WhatsApp segue a{" "}
+              <abbr title="Lei Geral de Proteção de Dados — Lei nº 13.709/2018">
+                LGPD
+              </abbr>
+              .
+            </p>
+          </div>
           <p className="catalogo text-pedra">
             © {ano} {siteConfig.marca.nome}. Todos os direitos reservados.
           </p>
