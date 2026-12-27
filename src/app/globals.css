@@ -20,9 +20,16 @@
   --color-osso: #e6ddc9;
   --color-ancestral: #5c3d2a;
   --color-fossil: #4a5a3c;
-  --color-terracota: #a94f2f;
-  --color-ambar: #c8861a;
-  --color-pedra: #8c8576;
+  /* Terracota escurecida p/ contraste AA sobre Pergaminho (era #a94f2f) */
+  --color-terracota: #9a4526;
+  /* Âmbar escurecido p/ texto legível (era #c8861a) */
+  --color-ambar: #8a5a0a;
+  /* Pedra escurecida p/ texto secundário (era #8c8576) */
+  --color-pedra: #6b6558;
+  /* Paleta do convite de pré-lançamento (página /em-breve) */
+  --color-marfim: #f1e8e2;
+  --color-ouro: #a39649;
+  --color-sepia: #968875;
 }
 
 /* Tipografia — famílias definidas via next/font no layout.tsx */
@@ -30,6 +37,7 @@
   --font-display: var(--font-cormorant), "Cormorant Garamond", ui-serif, Georgia, serif;
   --font-sans: var(--font-source-sans), "Source Sans 3", ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-plex-mono), "IBM Plex Mono", ui-monospace, monospace;
+  --font-inter: var(--font-google-inter), "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-heading: var(--font-cormorant), "Cormorant Garamond", ui-serif, Georgia, serif;
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
@@ -202,8 +210,8 @@
   --popover: #f6efdd;
   --popover-foreground: #211c18;
 
-  /* ações: Terracota */
-  --primary: #a94f2f;
+  /* ações: Terracota (AA) */
+  --primary: #9a4526;
   --primary-foreground: #f6efdd;
 
   /* secundário: Osso / Marrom Ancestral */
@@ -217,19 +225,19 @@
   --accent-foreground: #5c3d2a;
 
   /* alerta */
-  --destructive: #8f411f;
+  --destructive: #7d3a1f;
 
   /* linhas e anéis */
   --border: #cfc5ac;
   --input: #b8ad92;
-  --ring: #a94f2f;
+  --ring: #9a4526;
 
   /* pigmentos do acervo */
-  --chart-1: #c8861a;
+  --chart-1: #8a5a0a;
   --chart-2: #4a5a3c;
   --chart-3: #5c3d2a;
-  --chart-4: #a94f2f;
-  --chart-5: #8c8576;
+  --chart-4: #9a4526;
+  --chart-5: #6b6558;
 
   /* cantos de arquivo — angulares */
   --radius: 0.25rem;
