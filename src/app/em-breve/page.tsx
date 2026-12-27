@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     title: `${siteConfig.marca.nome} — Em breve`,
     description: descricaoConvite,
     url: "/em-breve",
-    image: "/og.png",
+    image: "/opengraph-image.jpg",
     imageAlt: `Convite de pré-lançamento ${siteConfig.marca.nome}`,
   }),
 };
