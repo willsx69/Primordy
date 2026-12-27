@@ -82,11 +82,23 @@ export const metadata: Metadata = {
     locale: "pt_BR",
     title: titulo,
     description: descricao,
+    // PNG estático com URL limpa (sem ?hash) — máxima compatibilidade com
+    // crawlers mais antigos (WhatsApp). Mantido em sincronia com
+    // app/opengraph-image.tsx via `node scripts/atualizar-og.mjs`.
+    images: [
+      {
+        url: "/og.png",
+        width: 1200,
+        height: 630,
+        alt: "PRIMORDY — Arquivo de Mundos Antigos. Papelaria autoral e colecionáveis inspirados em mundos antigos.",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: titulo,
     description: descricao,
+    images: ["/og.png"],
   },
   robots: {
     index: true,
