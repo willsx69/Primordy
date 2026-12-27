@@ -5,12 +5,13 @@ import type { Kit } from "@/types/catalog";
 
 const comFoto: Kit = {
   codigo: "001",
+  slug: "estratos-do-tempo",
   colecao: "Col. 01",
   nome: "Estratos do Tempo",
   motivo: "estratos",
   imagens: [
     {
-      src: "/Kit_01_Estratos_do_Tempo.svg",
+      src: "/img/Kit_01_Estratos_do_Tempo.webp",
       alt: "Arte do kit Estratos do Tempo — camadas geológicas",
     },
   ],
@@ -18,6 +19,7 @@ const comFoto: Kit = {
 
 const semFoto: Kit = {
   codigo: "999",
+  slug: "kit-hipotetico",
   colecao: "Col. 01",
   nome: "Kit Hipotético",
   motivo: "amonita",
@@ -29,8 +31,9 @@ describe("KitVisual", () => {
     render(<KitVisual kit={comFoto} sizes="50vw" />);
     const img = screen.getByAltText(comFoto.imagens![0].alt);
     expect(img).toBeInTheDocument();
-    // SVG é servido direto (unoptimized) — sem wrapper do otimizador.
-    expect(img.getAttribute("src")).toContain("Kit_01_Estratos_do_Tempo.svg");
+    // WebP passa pelo otimizador — variações responsivas via /_next/image.
+    expect(img.getAttribute("src")).toContain("_next/image");
+    expect(img.getAttribute("src")).toContain("Kit_01_Estratos_do_Tempo.webp");
   });
 
   it("cai na prancha ilustrativa quando não há foto", () => {

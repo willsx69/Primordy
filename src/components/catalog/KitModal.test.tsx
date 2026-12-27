@@ -6,6 +6,7 @@ import type { Colecao, Kit } from "@/types/catalog";
 
 const kit: Kit = {
   codigo: "001",
+  slug: "estratos-do-tempo",
   colecao: "Col. 01",
   nome: "Estratos do Tempo",
   descricao: "As camadas da Terra traduzidas em papel.",
@@ -14,7 +15,7 @@ const kit: Kit = {
   preco: "R$ 240",
   status: "disponivel",
   imagens: [
-    { src: "/Kit_01_Estratos_do_Tempo.svg", alt: "Arte do kit Estratos do Tempo" },
+    { src: "/img/Kit_01_Estratos_do_Tempo.webp", alt: "Arte do kit Estratos do Tempo" },
   ],
 };
 
@@ -65,7 +66,7 @@ describe("KitModal", () => {
   });
 
   it("oculta campos sem cadastro (regra da ficha)", () => {
-    const vazio: Kit = { codigo: "042", colecao: "Col. 01", nome: "Kit Nu" };
+    const vazio: Kit = { codigo: "042", slug: "kit-nu", colecao: "Col. 01", nome: "Kit Nu" };
     abrir({ kit: vazio });
     expect(screen.queryByText("Composição")).toBeNull();
     expect(screen.queryByText("Investimento")).toBeNull();

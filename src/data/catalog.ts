@@ -1,4 +1,4 @@
-import type { Colecao } from "@/types/catalog";
+import type { Colecao, Kit } from "@/types/catalog";
 
 /**
  * Catálogo digital da PRIMORDY — fonte única de verdade do conteúdo.
@@ -22,6 +22,7 @@ export const colecoes: Colecao[] = [
     kits: [
       {
         codigo: "001",
+        slug: "estratos-do-tempo",
         colecao: "Col. 01",
         nome: "Estratos do Tempo",
         descricao:
@@ -32,7 +33,7 @@ export const colecoes: Colecao[] = [
         motivo: "estratos",
         imagens: [
           {
-            src: "/Kit_01_Estratos_do_Tempo.svg",
+            src: "/img/Kit_01_Estratos_do_Tempo.webp",
             alt: "Arte do kit Estratos do Tempo — camadas geológicas em papelaria de arquivo",
           },
         ],
@@ -41,6 +42,7 @@ export const colecoes: Colecao[] = [
       },
       {
         codigo: "002",
+        slug: "o-imperio-dos-gigantes",
         colecao: "Col. 01",
         nome: "O Império dos Gigantes",
         descricao:
@@ -51,7 +53,7 @@ export const colecoes: Colecao[] = [
         motivo: "dente",
         imagens: [
           {
-            src: "/Kit_02_O_Imperio_dos_Gigantes.svg",
+            src: "/img/Kit_02_O_Imperio_dos_Gigantes.webp",
             alt: "Arte do kit O Império dos Gigantes — saurópodes do Mesozoico",
           },
         ],
@@ -60,6 +62,7 @@ export const colecoes: Colecao[] = [
       },
       {
         codigo: "003",
+        slug: "antes-do-brasil-existir",
         colecao: "Col. 01",
         nome: "Antes do Brasil Existir",
         descricao:
@@ -70,7 +73,7 @@ export const colecoes: Colecao[] = [
         motivo: "petroglifo",
         imagens: [
           {
-            src: "/Kit_03_Antes_do_Brasil_Existir.svg",
+            src: "/img/Kit_03_Antes_do_Brasil_Existir.webp",
             alt: "Arte do kit Antes do Brasil Existir — pré-história brasileira",
           },
         ],
@@ -79,6 +82,7 @@ export const colecoes: Colecao[] = [
       },
       {
         codigo: "004",
+        slug: "abismo-primordial",
         colecao: "Col. 01",
         nome: "Abismo Primordial",
         descricao:
@@ -89,7 +93,7 @@ export const colecoes: Colecao[] = [
         motivo: "trilobita",
         imagens: [
           {
-            src: "/Kit_04_Abismo_Primordial.svg",
+            src: "/img/Kit_04_Abismo_Primordial.webp",
             alt: "Arte do kit Abismo Primordial — criaturas das fossas marinhas antigas",
           },
         ],
@@ -98,6 +102,7 @@ export const colecoes: Colecao[] = [
       },
       {
         codigo: "005",
+        slug: "herbario-das-eras-perdidas",
         colecao: "Col. 01",
         nome: "Herbário das Eras Perdidas",
         descricao:
@@ -108,7 +113,7 @@ export const colecoes: Colecao[] = [
         motivo: "samambaia",
         imagens: [
           {
-            src: "/Kit_05_Herbario_das_Eras_Perdidas.svg",
+            src: "/img/Kit_05_Herbario_das_Eras_Perdidas.webp",
             alt: "Arte do kit Herbário das Eras Perdidas — paleobotânica em papel",
           },
         ],
@@ -117,6 +122,7 @@ export const colecoes: Colecao[] = [
       },
       {
         codigo: "006",
+        slug: "draconis-anatomia-do-mito",
         colecao: "Col. 01",
         nome: "Draconis: Anatomia do Mito",
         descricao:
@@ -127,7 +133,7 @@ export const colecoes: Colecao[] = [
         motivo: "cranio",
         imagens: [
           {
-            src: "/Kit_06_Draconis_Anatomia_do_Mito.svg",
+            src: "/img/Kit_06_Draconis_Anatomia_do_Mito.webp",
             alt: "Arte do kit Draconis: Anatomia do Mito — dragões catalogados como espécie",
           },
         ],
@@ -136,6 +142,7 @@ export const colecoes: Colecao[] = [
       },
       {
         codigo: "007",
+        slug: "bestiae-antiquae",
         colecao: "Col. 01",
         nome: "Bestiae Antiquae: Criaturas da Antiguidade",
         descricao:
@@ -146,7 +153,7 @@ export const colecoes: Colecao[] = [
         motivo: "serpente",
         imagens: [
           {
-            src: "/Kit_07_Bestiae_Antiquae.svg",
+            src: "/img/Kit_07_Bestiae_Antiquae.webp",
             alt: "Arte do kit Bestiae Antiquae — bestiário greco-romano",
           },
         ],
@@ -155,6 +162,7 @@ export const colecoes: Colecao[] = [
       },
       {
         codigo: "008",
+        slug: "o-livro-dos-mortos",
         colecao: "Col. 01",
         nome: "O Livro dos Mortos: Guardiões do Além",
         descricao:
@@ -165,7 +173,7 @@ export const colecoes: Colecao[] = [
         motivo: "ankh",
         imagens: [
           {
-            src: "/Kit_08_O_Livro_dos_Mortos.svg",
+            src: "/img/Kit_08_O_Livro_dos_Mortos.webp",
             alt: "Arte do kit O Livro dos Mortos — escatologia egípcia",
           },
         ],
@@ -174,6 +182,7 @@ export const colecoes: Colecao[] = [
       },
       {
         codigo: "009",
+        slug: "codex-medievalis",
         colecao: "Col. 01",
         nome: "Codex Medievalis: Crônicas de um Reino Esquecido",
         descricao:
@@ -184,7 +193,7 @@ export const colecoes: Colecao[] = [
         motivo: "scriptorium",
         imagens: [
           {
-            src: "/Kit_09_Codex_Medievalis.svg",
+            src: "/img/Kit_09_Codex_Medievalis.webp",
             alt: "Arte do kit Codex Medievalis — manuscrito medieval",
           },
         ],
@@ -193,6 +202,7 @@ export const colecoes: Colecao[] = [
       },
       {
         codigo: "010",
+        slug: "yokai",
         colecao: "Col. 01",
         nome: "Yōkai: O Arquivo das Criaturas Invisíveis",
         descricao:
@@ -203,7 +213,7 @@ export const colecoes: Colecao[] = [
         motivo: "torii",
         imagens: [
           {
-            src: "/Kit_10_Yokai.svg",
+            src: "/img/Kit_10_Yokai.webp",
             alt: "Arte do kit Yōkai — criaturas do folclore japonês",
           },
         ],
@@ -220,3 +230,16 @@ export const colecaoAtual = colecoes[0];
 
 /** Total de kits catalogados em todas as coleções (usado na seção institucional). */
 export const totalKits = colecoes.reduce((soma, c) => soma + c.kits.length, 0);
+
+/** Lista achatada de todos os kits — alimenta rotas, sitemap e links. */
+export const todosKits: Kit[] = colecoes.flatMap((c) => c.kits);
+
+/** Busca um kit pelo slug de URL. */
+export function kitPorSlug(slug: string): Kit | undefined {
+  return todosKits.find((k) => k.slug === slug);
+}
+
+/** Busca a coleção de origem de um kit pelo slug. */
+export function colecaoDoKit(slug: string) {
+  return colecoes.find((c) => c.kits.some((k) => k.slug === slug));
+}

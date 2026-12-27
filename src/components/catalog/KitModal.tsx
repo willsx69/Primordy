@@ -1,7 +1,9 @@
 "use client";
 
-import { useEffect, useRef } from "react";
-import { X } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import { FileText, Maximize2, X } from "lucide-react";
+import Image from "next/image";
 import { motion, useReducedMotion } from "motion/react";
 import { KitVisual } from "@/components/catalog/KitVisual";
 import { FotoKit } from "@/components/catalog/FotoKit";
@@ -21,6 +23,7 @@ import {
 } from "@/components/ui/tooltip";
 import type { Colecao, Kit } from "@/types/catalog";
 import { montarLinkWhatsApp, mensagemSolicitarKit } from "@/lib/whatsapp";
+import { BLUR_DATA_URL } from "@/data/imagens-blur";
 
 interface KitModalProps {
   kit: Kit;
@@ -39,6 +42,7 @@ const SELETOR_FOCO =
 export function KitModal({ kit, colecao, aoFechar }: KitModalProps) {
   const dialogRef = useRef<HTMLDivElement>(null);
   const reduz = useReducedMotion();
+  const [ampliada, setAmpliada] = useState(false);
 
   useEffect(() => {
     const el = dialogRef.current;
@@ -84,6 +88,21 @@ export function KitModal({ kit, colecao, aoFechar }: KitModalProps) {
   const temGaleria = imagens.length > 1;
   const temComposicao = (kit.composicao?.length ?? 0) > 0;
   const whats = montarLinkWhatsApp(mensagemSolicitarKit(kit));
+
+  // Zoom: Esc fecha a ampliação antes de fechar o modal (fase de captura).
+  useEffect(() => {
+    if (!ampliada) return;
+    const aoTeclar = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        e.stopPropagation();
+        e.stopImmediatePropagation();
+        setAmpliada(false);
+      }
+    };
+    document.addEventListener("keydown", aoTeclar, { capture: true });
+    return () =>
+      document.removeEventListener("keydown", aoTeclar, { capture: true });
+  }, [ampliada]);
 
   return (
     <motion.div
@@ -160,6 +179,19 @@ export function KitModal({ kit, colecao, aoFechar }: KitModalProps) {
             ) : (
               <KitVisual kit={kit} sizes="(min-width: 768px) 340px, 92vw" />
             )}
+
+            {/* Zoom da arte — leitura de detalhe antes de consultar */}
+            {imagens.length > 0 && (
+              <button
+                type="button"
+                onClick={() => setAmpliada(true)}
+                aria-label={`Ampliar a arte do kit ${kit.nome}`}
+                className="catalogo mt-3 inline-flex min-h-[44px] items-center gap-2 rounded-[2px] text-ancestral/70 underline decoration-dotted underline-offset-4 transition-colors hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-2"
+              >
+                <Maximize2 className="size-4" aria-hidden="true" />
+                Ampliar arte
+              </button>
+            )}
           </div>
 
           {/* Conteúdo */}
@@ -174,6 +206,14 @@ export function KitModal({ kit, colecao, aoFechar }: KitModalProps) {
             <p className="catalogo mt-2 text-pedra">
               {`Catalogado como ${kit.colecao} · Kit ${kit.codigo}`}
             </p>
+
+            <Link
+              href={`/kits/${kit.slug}`}
+              className="catalogo mt-2 inline-flex min-h-[44px] w-fit items-center gap-2 rounded-[2px] text-ancestral/70 underline decoration-dotted underline-offset-4 transition-colors hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-2"
+            >
+              <FileText className="size-4" aria-hidden="true" />
+              Ver ficha completa
+            </Link>
 
             <div className="mt-6 space-y-5 text-[15px] leading-relaxed text-mineral/80">
               {kit.conceito && (
@@ -239,20 +279,68 @@ export function KitModal({ kit, colecao, aoFechar }: KitModalProps) {
               )}
             </dl>
 
-            <div className="mt-auto pt-7">
+            <div className="mt-auto flex flex-col gap-3 pt-7 sm:flex-row sm:flex-wrap">
               <a
                 href={whats}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[48px] w-full items-center justify-center gap-2.5 rounded-[3px] bg-fossil px-6 text-[12px] font-semibold uppercase tracking-[0.14em] text-osso transition-colors duration-200 hover:bg-[#3c4a30] sm:w-auto"
+                data-whats-cta="modal"
+                data-whats-kit={kit.slug}
+                className="inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-[3px] bg-fossil px-6 text-[12px] font-semibold uppercase tracking-[0.14em] text-osso transition-colors duration-200 hover:bg-[#3c4a30] active:translate-y-px focus-visible:outline-2 focus-visible:outline-offset-2 sm:w-auto"
               >
                 <WhatsAppIcon className="size-5" />
                 Solicitar pelo WhatsApp
               </a>
+              <Link
+                href={`/?personalizar=${kit.slug}#monte-seu-kit`}
+                className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-[3px] border border-ancestral/50 px-6 text-[12px] font-semibold uppercase tracking-[0.14em] text-ancestral transition-colors duration-200 hover:border-terracota hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-2 sm:w-auto"
+              >
+                Personalizar este kit
+              </Link>
             </div>
           </div>
         </div>
       </motion.div>
+
+      {/* Ampliação em sobreposição — fecha com clique, X ou Esc */}
+      {ampliada && imagens[0] && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={`Arte ampliada — ${kit.nome}`}
+          onClick={() => setAmpliada(false)}
+          className="fixed inset-0 z-[120] flex items-center justify-center bg-mineral/90 p-4 sm:p-10"
+        >
+          <button
+            type="button"
+            autoFocus
+            onClick={(e) => {
+              e.stopPropagation();
+              setAmpliada(false);
+            }}
+            aria-label="Fechar ampliação"
+            className="absolute right-4 top-4 inline-flex size-11 items-center justify-center rounded-full border border-pedra/50 bg-pergaminho/10 text-pergaminho transition-colors hover:bg-pergaminho/20 focus-visible:outline-2 focus-visible:outline-offset-2"
+          >
+            <X className="size-5" />
+          </button>
+          <div
+            className="relative max-h-[88dvh] w-full max-w-xl overflow-hidden border border-pedra/50 bg-osso"
+            style={{ aspectRatio: "4 / 5" }}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <Image
+              src={imagens[0].src}
+              alt={imagens[0].alt}
+              fill
+              sizes="(min-width: 640px) 576px, 92vw"
+              className="object-contain"
+              quality={90}
+              placeholder="blur"
+              blurDataURL={BLUR_DATA_URL[imagens[0].src]}
+            />
+          </div>
+        </div>
+      )}
     </motion.div>
   );
 }

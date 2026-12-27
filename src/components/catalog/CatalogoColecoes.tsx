@@ -1,6 +1,7 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { AnimatePresence } from "motion/react";
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
@@ -8,10 +9,10 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { KitCard } from "@/components/catalog/KitCard";
 import { KitModal } from "@/components/catalog/KitModal";
 import { Eyebrow } from "@/components/ui/Eyebrow";
-import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { colecoes } from "@/data/catalog";
+import { colecoes, kitPorSlug } from "@/data/catalog";
 import { temas } from "@/data/formulario";
-import type { Kit } from "@/types/catalog";
+import { registrarEvento } from "@/lib/analytics";
+import { cn } from "@/lib/utils";
 
 /** Nº romanos por índice de coleção (COL. 01 → I). */
 const ROMANOS = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"];
@@ -28,14 +29,52 @@ const opcoesFiltro: Array<{ value: string; rotulo: string }> = [
 
 /**
  * Catálogo de coleções — lê `src/data/catalog.ts`.
- * Adicionar uma coleção nova não exige alterar este componente;
- * o filtro por tema (Tabs) é derivado dos dados (`kit.temas`).
+ * Filtro e modal são sincronizados com a URL (`?tema=`, `?kit=`), o que
+ * torna cada estado compartilhável e mantém o botão físico como fonte de
+ * verdade (botões com aria-pressed, não abas inacessíveis).
  */
 export function CatalogoColecoes() {
-  const [aberto, setAberto] = useState<{ kit: Kit; idxColecao: number } | null>(
-    null,
-  );
-  const [filtro, setFiltro] = useState<string>(TODOS);
+  const router = useRouter();
+  const pathname = usePathname();
+  const busca = useSearchParams();
+
+  const filtroParam = busca.get("tema");
+  const filtro =
+    filtroParam && opcoesFiltro.some((o) => o.value === filtroParam)
+      ? filtroParam
+      : TODOS;
+
+  const kitParam = busca.get("kit");
+  const kitAberto = kitParam ? kitPorSlug(kitParam) : undefined;
+  const colecaoAberta = kitAberto
+    ? colecoes.find((c) => c.kits.some((k) => k.slug === kitAberto.slug))
+    : undefined;
+
+  const aplicarFiltro = (valor: string) => {
+    const params = new URLSearchParams(busca.toString());
+    if (valor === TODOS) params.delete("tema");
+    else params.set("tema", valor);
+    params.delete("kit"); // filtro troca o conjunto visível — modal não faz sentido
+    registrarEvento("filtro_tema", { tema: valor });
+    router.replace(`${pathname}${params.size ? `?${params}` : ""}`, {
+      scroll: false,
+    });
+  };
+
+  const abrirKit = (slug: string) => {
+    const params = new URLSearchParams(busca.toString());
+    params.set("kit", slug);
+    registrarEvento("kit_modal_aberto", { kit: slug });
+    router.replace(`${pathname}?${params}`, { scroll: false });
+  };
+
+  const fecharKit = () => {
+    const params = new URLSearchParams(busca.toString());
+    params.delete("kit");
+    router.replace(`${pathname}${params.size ? `?${params}` : ""}`, {
+      scroll: false,
+    });
+  };
 
   const colecoesFiltradas = useMemo(
     () =>
@@ -58,7 +97,7 @@ export function CatalogoColecoes() {
     <section
       id="colecoes"
       aria-label="Catálogo de coleções"
-      className="mt-16 scroll-mt-24 lg:mt-32"
+      className="mt-14 scroll-mt-24 lg:mt-32"
     >
       <Container tamanho="ampla">
         <SectionHeading
@@ -72,59 +111,66 @@ export function CatalogoColecoes() {
           descricao="Cada kit é uma gaveta do arquivo — catalogada, datada e pronta para ser explorada. Consulte a disponibilidade de qualquer peça pelo WhatsApp."
         />
 
-        {/* Filtro por tema — Tabs (shadcn/Base UI) */}
-        <Tabs
-          value={filtro}
-          onValueChange={(v) => setFiltro(String(v))}
-          className="mt-10"
+        {/* Filtro por tema — botões com estado pressionado, rolagem horizontal no mobile */}
+        <div
+          role="group"
+          aria-label="Filtrar kits por tema"
+          className="no-scrollbar mt-8 flex snap-x gap-2 overflow-x-auto pb-1 lg:flex-wrap lg:overflow-visible"
         >
-          <TabsList
-            variant="line"
-            aria-label="Filtrar kits por tema"
-            className="no-scrollbar h-auto w-full flex-wrap justify-start gap-1 rounded-none border-b border-pedra/40 bg-transparent p-0 group-data-horizontal/tabs:h-auto"
-          >
-            {opcoesFiltro.map((opcao) => (
-              <TabsTrigger
+          {opcoesFiltro.map((opcao) => {
+            const ativo = filtro === opcao.value;
+            const contagem =
+              opcao.value === TODOS
+                ? undefined
+                : colecoes
+                    .flatMap((c) => c.kits)
+                    .filter((k) => k.temas?.includes(opcao.value)).length;
+            return (
+              <button
                 key={opcao.value}
-                value={opcao.value}
-                className="catalogo h-11 shrink-0 rounded-none border-0 px-4 text-[11px] text-ancestral/60 group-data-horizontal/tabs:after:bottom-0 group-data-horizontal/tabs:after:h-px after:bg-terracota data-active:text-terracota data-active:shadow-none data-active:after:opacity-100"
+                type="button"
+                aria-pressed={ativo}
+                onClick={() => aplicarFiltro(opcao.value)}
+                className={cn(
+                  "catalogo inline-flex h-11 shrink-0 snap-start items-center gap-1.5 rounded-full border px-4 text-[11px] transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2",
+                  ativo
+                    ? "border-terracota bg-terracota/10 text-terracota"
+                    : "border-pedra/50 text-mineral/70 hover:border-ancestral/60 hover:text-ancestral",
+                )}
               >
                 {opcao.rotulo}
-                {opcao.value !== TODOS && (
-                  <span className="ml-1.5 text-[9px] text-pedra">
-                    {colecoes
-                      .flatMap((c) => c.kits)
-                      .filter((k) => k.temas?.includes(opcao.value)).length}
-                  </span>
+                {contagem !== undefined && (
+                  <span className="text-[9px] opacity-70">{contagem}</span>
                 )}
-              </TabsTrigger>
-            ))}
-          </TabsList>
-        </Tabs>
+              </button>
+            );
+          })}
+        </div>
 
         <p aria-live="polite" className="catalogo mt-3 text-pedra">
-          {totalVisivel} {totalVisivel === 1 ? "peça catalogada" : "peças catalogadas"}
+          {totalVisivel}{" "}
+          {totalVisivel === 1 ? "peça catalogada" : "peças catalogadas"}
           {filtro !== TODOS && ` — tema: ${filtro}`}
         </p>
 
         {colecoesFiltradas.map(({ colecao, kits }, idxColecao) => {
           if (kits.length === 0) return null;
           return (
-            <div key={colecao.codigo} className="mt-10 lg:mt-14">
+            <div key={colecao.codigo} className="mt-8 lg:mt-14">
               {/* Cabeçalho da coleção */}
               <Reveal className="border border-pedra/40 bg-osso/40">
-                <div className="flex flex-col gap-4 p-6 md:flex-row md:items-center md:justify-between md:p-8">
-                  <div className="flex items-start gap-5">
+                <div className="flex flex-col gap-4 p-5 md:flex-row md:items-center md:justify-between md:p-8">
+                  <div className="flex items-start gap-4 lg:gap-5">
                     <span
                       aria-hidden="true"
-                      className="font-display text-6xl leading-none text-terracota/25 lg:text-7xl"
+                      className="font-display text-5xl leading-none text-terracota/25 lg:text-7xl"
                     >
                       {ROMANOS[idxColecao] ?? "I"}
                     </span>
                     <div>
                       <Eyebrow marcador destaque>{`Coleção ${colecao.codigo.replace("COL. ", "")} — ${colecao.titulo}`}</Eyebrow>
                       {colecao.subtitulo && (
-                        <p className="mt-2 font-display text-2xl italic text-ancestral">
+                        <p className="mt-2 font-display text-xl italic text-ancestral lg:text-2xl">
                           {colecao.subtitulo}
                         </p>
                       )}
@@ -138,16 +184,13 @@ export function CatalogoColecoes() {
                 </div>
               </Reveal>
 
-              {/* Grade de kits */}
-              <ul className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4">
+              {/* Grade de kits — 2 colunas no mobile, colunas uniformes no desktop */}
+              <ul className="mt-5 grid grid-cols-2 gap-3 sm:mt-6 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3 xl:grid-cols-4">
                 {kits.map((kit, i) => (
-                  <li key={kit.codigo} className="flex">
+                  <li key={kit.codigo} className="flex min-w-0">
                     <Reveal className="flex w-full" delay={Math.min(i, 4) * 0.06}>
                       <div className="flex w-full">
-                        <KitCard
-                          kit={kit}
-                          aoAbrir={() => setAberto({ kit, idxColecao })}
-                        />
+                        <KitCard kit={kit} aoAbrir={() => abrirKit(kit.slug)} />
                       </div>
                     </Reveal>
                   </li>
@@ -159,11 +202,11 @@ export function CatalogoColecoes() {
       </Container>
 
       <AnimatePresence>
-        {aberto && (
+        {kitAberto && colecaoAberta && (
           <KitModal
-            kit={aberto.kit}
-            colecao={colecoes[aberto.idxColecao]!}
-            aoFechar={() => setAberto(null)}
+            kit={kitAberto}
+            colecao={colecaoAberta}
+            aoFechar={fecharKit}
           />
         )}
       </AnimatePresence>

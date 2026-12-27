@@ -21,6 +21,7 @@ async function whatsappComNumero(numero: string) {
 
 const kit: Kit = {
   codigo: "001",
+  slug: "estratos-do-tempo",
   colecao: "Col. 01",
   nome: "Estratos do Tempo",
   status: "sob_consulta",
@@ -116,6 +117,20 @@ describe("mensagemKitPersonalizado", () => {
     expect(
       mensagemKitPersonalizado({ ...base, orcamento: "Até R$ 150" }),
     ).toContain("Orçamento: Até R$ 150");
+  });
+
+  it("inclui o kit de referência quando o formulário veio de 'Personalizar este kit'", () => {
+    const msg = mensagemKitPersonalizado({
+      ...base,
+      kitReferencia: { codigo: "006", colecao: "Col. 01", nome: "Draconis: Anatomia do Mito" },
+    });
+    expect(msg).toContain(
+      "Kit de referência: Draconis: Anatomia do Mito (Col. 01 · Kit 006)",
+    );
+  });
+
+  it("omite a linha de referência quando não há kit pré-selecionado", () => {
+    expect(mensagemKitPersonalizado(base)).not.toContain("Kit de referência");
   });
 });
 

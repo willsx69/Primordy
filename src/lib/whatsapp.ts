@@ -17,6 +17,8 @@ export interface DadosKitPersonalizado {
   coresEstilo?: string;
   observacoes?: string;
   orcamento?: string;
+  /** Kit do catálogo usado como ponto de partida (pré-seleção do modal). */
+  kitReferencia?: { codigo: string; colecao: string; nome: string };
 }
 
 /** Monta a URL final do WhatsApp com a mensagem codificada. */
@@ -100,6 +102,10 @@ export function mensagemKitPersonalizado(dados: DadosKitPersonalizado): string {
     `Tema: ${dados.tema}`,
   ];
 
+  if (dados.kitReferencia)
+    linhas.push(
+      `Kit de referência: ${dados.kitReferencia.nome} (${dados.kitReferencia.colecao} · Kit ${dados.kitReferencia.codigo})`,
+    );
   if (dados.tipo) linhas.push(`Tipo: ${dados.tipo}`);
   if (itens) linhas.push(`Itens: ${itens}`);
   if (dados.quantidade > 0)

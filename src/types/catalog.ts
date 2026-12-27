@@ -35,6 +35,8 @@ export type MotivoPrancha =
 export interface Kit {
   /** Código de catalogação, ex.: "001". */
   codigo: string;
+  /** Identificador estável em URL — gera /kits/[slug]. minúsculas e hífens. */
+  slug: string;
   /** Rótulo curto da coleção de origem, ex.: "Col. 01". */
   colecao: string;
   /** Nome do kit, ex.: "Estratos do Tempo". */
