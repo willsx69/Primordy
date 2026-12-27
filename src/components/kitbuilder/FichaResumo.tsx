@@ -51,7 +51,7 @@ export function FichaResumo({ estado, prontaEnvio }: FichaResumoProps) {
 
   const linhas: Array<{ rotulo: string; valor: string; preenchido: boolean }> = [
     {
-      rotulo: "Cliente",
+      rotulo: "Nome",
       valor: estado.nome || "—",
       preenchido: Boolean(estado.nome.trim()),
     },

@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { AlertCircle, Check, ClipboardList } from "lucide-react";
+import { useSearchParams } from "next/navigation";
+import { AlertCircle, Check, ClipboardList, Tag, X } from "lucide-react";
 import { toast } from "sonner";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -13,12 +14,14 @@ import {
   temas,
   tiposProduto,
 } from "@/data/formulario";
+import { kitPorSlug } from "@/data/catalog";
 import { siteConfig } from "@/config/site.config";
 import {
   copiarParaAreaDeTransferencia,
   mensagemKitPersonalizado,
   montarLinkWhatsApp,
 } from "@/lib/whatsapp";
+import { registrarEvento } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
 import { JanelaDeslizante } from "@/lib/rateLimit";
 import { FichaResumo, type EstadoFicha } from "@/components/kitbuilder/FichaResumo";
@@ -30,6 +33,8 @@ interface EstadoFormulario extends EstadoFicha {
   itens: string[];
   itensOutro: string;
   observacoes: string;
+  /** Slug do kit de referência (pré-selecionado via "Personalizar este kit"). */
+  kitRef: string;
 }
 
 const ESTADO_INICIAL: EstadoFormulario = {
@@ -44,7 +49,27 @@ const ESTADO_INICIAL: EstadoFormulario = {
   coresTexto: "",
   observacoes: "",
   orcamento: "",
+  kitRef: "",
 };
+
+/** Chave do rascunho no localStorage — sobrevive a recarregamentos. */
+const CHAVE_RASCUNHO = "primordy:rascunho-monte-seu-kit";
+
+function lerRascunho(): EstadoFormulario | null {
+  try {
+    const bruto = window.localStorage.getItem(CHAVE_RASCUNHO);
+    if (!bruto) return null;
+    const dados = JSON.parse(bruto) as Partial<EstadoFormulario>;
+    return { ...ESTADO_INICIAL, ...dados };
+  } catch {
+    return null;
+  }
+}
+
+/** true quando o rascunho tem algo além dos valores iniciais. */
+function temConteudo(e: EstadoFormulario): boolean {
+  return JSON.stringify(e) !== JSON.stringify(ESTADO_INICIAL);
+}
 
 type CampoObrigatorio = "nome" | "tema" | "itens" | "quantidade";
 type Erros = Partial<Record<CampoObrigatorio, string>>;
@@ -203,6 +228,52 @@ export function MonteSeuKit() {
   const [cooldown, setCooldown] = useState(0);
   const timerRef = useRef<number | null>(null);
   const [limitador] = useState(() => new JanelaDeslizante(LIMITE_ENVIO));
+  const busca = useSearchParams();
+
+  /* ── Rascunho: restaura ao montar, grava a cada mudança ───────────── */
+  useEffect(() => {
+    const rascunho = lerRascunho();
+    if (rascunho && temConteudo(rascunho)) {
+      // Sincronização com sistema externo (localStorage) após hidratação —
+      // não pode vir do estado inicial sem divergir do HTML do servidor.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setEstado((atual) => (temConteudo(atual) ? atual : rascunho));
+    }
+  }, []);
+
+  useEffect(() => {
+    try {
+      if (temConteudo(estado)) {
+        window.localStorage.setItem(CHAVE_RASCUNHO, JSON.stringify(estado));
+      } else {
+        window.localStorage.removeItem(CHAVE_RASCUNHO);
+      }
+    } catch {
+      /* modo privado/sem storage — formulário segue funcionando em memória */
+    }
+  }, [estado]);
+
+  /* ── Pré-seleção via /?personalizar=slug (modal e página do kit) ──── */
+  const personalizar = busca.get("personalizar");
+  useEffect(() => {
+    if (!personalizar) return;
+    const kit = kitPorSlug(personalizar);
+    if (!kit) return;
+    // Sincronização com sistema externo (URL) após hidratação.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setEstado((e) =>
+      e.kitRef === kit.slug
+        ? e
+        : {
+            ...e,
+            kitRef: kit.slug,
+            tema: e.tema || kit.temas?.[0] || "",
+            tipo: e.tipo || "Kit misto",
+          },
+    );
+  }, [personalizar]);
+
+  const kitReferencia = estado.kitRef ? kitPorSlug(estado.kitRef) : undefined;
 
   /* Contagem regressiva do rate limit — decrementa a cada segundo. */
   const temCooldown = cooldown > 0;
@@ -321,6 +392,13 @@ export function MonteSeuKit() {
       coresEstilo: coresResumo || undefined,
       observacoes: estado.observacoes.trim() || undefined,
       orcamento: estado.orcamento || undefined,
+      kitReferencia: kitReferencia
+        ? {
+            codigo: kitReferencia.codigo,
+            colecao: kitReferencia.colecao,
+            nome: kitReferencia.nome,
+          }
+        : undefined,
     });
 
     // A ficha SEMPRE vai no ?text= do deep link — é o que garante os valores
@@ -354,6 +432,19 @@ export function MonteSeuKit() {
     setAbriu(true);
     if (timerRef.current) window.clearTimeout(timerRef.current);
     timerRef.current = window.setTimeout(() => setAbriu(false), 6000);
+
+    // Evento de conversão + limpeza do rascunho: a ficha já foi entregue.
+    registrarEvento("ficha_gerada", {
+      kit: estado.kitRef || undefined,
+      origem: "formulario",
+    });
+    try {
+      window.localStorage.removeItem(CHAVE_RASCUNHO);
+    } catch {
+      /* sem storage — nada a limpar */
+    }
+    setEstado(ESTADO_INICIAL);
+    setErros({});
   };
 
   // Limpa o timer do aviso "ficha gerada" ao desmontar.
@@ -387,9 +478,33 @@ export function MonteSeuKit() {
           {/* Formulário */}
           <Reveal>
             <form onSubmit={aoSubmeter} noValidate className="space-y-9">
+              {/* Kit de referência — vindo de "Personalizar este kit" */}
+              {kitReferencia && (
+                <div className="flex flex-wrap items-center justify-between gap-3 border border-terracota/40 bg-osso/70 px-4 py-3">
+                  <p className="flex items-center gap-2.5 text-[14px] text-ancestral">
+                    <Tag className="size-4 shrink-0 text-terracota" aria-hidden="true" />
+                    <span>
+                      {`Partindo da ficha `}
+                      <strong className="font-semibold">
+                        {`${kitReferencia.nome} · Kit ${kitReferencia.codigo}`}
+                      </strong>
+                    </span>
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => setEstado((e) => ({ ...e, kitRef: "" }))}
+                    aria-label={`Remover kit ${kitReferencia.nome} da referência`}
+                    className="inline-flex min-h-[44px] items-center gap-1.5 rounded-[2px] text-[12px] text-mineral/60 transition-colors hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-2"
+                  >
+                    <X className="size-3.5" aria-hidden="true" />
+                    Remover
+                  </button>
+                </div>
+              )}
+
               {/* 1 · Nome */}
               <div>
-                <Rotulo htmlFor="campo-nome" numero="01" texto="Nome da cliente" />
+                <Rotulo htmlFor="campo-nome" numero="01" texto="Seu nome" />
                 <input
                   id="campo-nome"
                   type="text"
@@ -645,7 +760,8 @@ export function MonteSeuKit() {
                 <button
                   type="submit"
                   disabled={cooldown > 0}
-                  className="inline-flex min-h-[52px] w-full items-center justify-center gap-3 rounded-[3px] bg-terracota px-8 text-[13px] font-semibold uppercase tracking-[0.14em] text-osso transition-all duration-200 hover:bg-[#8f411f] active:translate-y-px disabled:cursor-not-allowed disabled:opacity-55 disabled:hover:bg-terracota sm:w-auto"
+                  data-whats-cta="formulario"
+                  className="inline-flex min-h-[52px] w-full items-center justify-center gap-3 rounded-[3px] bg-terracota px-8 text-[13px] font-semibold uppercase tracking-[0.14em] text-osso transition-all duration-200 hover:bg-[#7d3a1f] focus-visible:outline-2 focus-visible:outline-offset-2 active:translate-y-px disabled:cursor-not-allowed disabled:opacity-55 disabled:hover:bg-terracota sm:w-auto"
                 >
                   <WhatsAppIcon className="size-5" />
                   {cooldown > 0 ? `Aguarde ${cooldown}s` : "Solicitar orçamento"}

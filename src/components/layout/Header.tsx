@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { motion, AnimatePresence, useReducedMotion } from "motion/react";
 import { Logo } from "@/components/ui/Logo";
-import { WhatsAppIcon } from "@/components/ui/icons";
+import { InstagramIcon, WhatsAppIcon } from "@/components/ui/icons";
 import { Container } from "@/components/ui/Container";
 import { siteConfig } from "@/config/site.config";
 import { montarLinkWhatsApp, mensagemContatoGeral } from "@/lib/whatsapp";
@@ -80,11 +80,21 @@ export function Header() {
 
         <div className="flex items-center gap-2">
           <a
+            href={siteConfig.instagram.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`Instagram da PRIMORDY — @${siteConfig.instagram.usuario}`}
+            className="hidden items-center justify-center rounded-full border border-ancestral/30 p-2.5 text-ancestral transition-colors hover:border-terracota hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-2 lg:inline-flex"
+          >
+            <InstagramIcon className="size-[18px]" />
+          </a>
+          <a
             href={linkWhats}
             target="_blank"
             rel="noopener noreferrer"
+            data-whats-cta="header"
             aria-label="Falar com a PRIMORDY pelo WhatsApp"
-            className="hidden items-center justify-center rounded-full border border-fossil/40 p-2.5 text-fossil transition-colors hover:bg-fossil hover:text-osso sm:inline-flex"
+            className="hidden items-center justify-center rounded-full border border-fossil/40 p-2.5 text-fossil transition-colors hover:bg-fossil hover:text-osso focus-visible:outline-2 focus-visible:outline-offset-2 sm:inline-flex"
           >
             <WhatsAppIcon className="size-[18px]" />
           </a>
@@ -126,7 +136,7 @@ export function Header() {
                         className="flex min-h-[52px] items-center justify-between py-3 font-display text-2xl text-ancestral transition-colors hover:text-terracota"
                       >
                         {item.rotulo}
-                        <span className="catalogo text-pedra">↗</span>
+                        <span className="catalogo text-pedra">↓</span>
                       </a>
                     </li>
                   ))}
@@ -137,8 +147,9 @@ export function Header() {
                 href={linkWhats}
                 target="_blank"
                 rel="noopener noreferrer"
+                data-whats-cta="menu-mobile"
                 onClick={() => setAberto(false)}
-                className="mt-8 inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-[3px] bg-fossil px-6 text-[13px] font-semibold uppercase tracking-[0.14em] text-osso"
+                className="mt-8 inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-[3px] bg-fossil px-6 text-[13px] font-semibold uppercase tracking-[0.14em] text-osso transition-colors hover:bg-[#3c4a30] focus-visible:outline-2 focus-visible:outline-offset-2"
               >
                 <WhatsAppIcon className="size-5" />
                 Falar no WhatsApp

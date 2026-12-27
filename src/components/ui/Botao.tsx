@@ -22,7 +22,7 @@ const base =
 
 const variantes: Record<VarianteBotao, string> = {
   primario:
-    "bg-terracota text-osso hover:bg-[#8f411f] active:translate-y-px shadow-[0_1px_0_rgba(33,28,24,0.18)]",
+    "bg-terracota text-osso hover:bg-[#7d3a1f] active:translate-y-px shadow-[0_1px_0_rgba(33,28,24,0.18)]",
   fossil:
     "bg-fossil text-osso hover:bg-[#3c4a30] active:translate-y-px shadow-[0_1px_0_rgba(33,28,24,0.18)]",
   contorno:

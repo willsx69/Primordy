@@ -57,7 +57,8 @@ export async function Footer() {
                   href={whats}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-[44px] items-center gap-2.5 text-sm text-mineral/80 transition-colors hover:text-fossil"
+                  data-whats-cta="footer"
+                  className="inline-flex min-h-[44px] items-center gap-2.5 text-sm text-mineral/80 transition-colors hover:text-fossil focus-visible:outline-2 focus-visible:outline-offset-2"
                 >
                   <WhatsAppIcon className="size-[18px] text-fossil" />
                   WhatsApp

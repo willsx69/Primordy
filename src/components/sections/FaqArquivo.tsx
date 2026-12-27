@@ -64,6 +64,7 @@ export function FaqArquivo() {
               className="border-t border-pedra/40"
               multiple={false}
               defaultValue={[perguntas[0]!.q]}
+              keepMounted
             >
               {perguntas.map((item, i) => (
                 <AccordionItem
@@ -111,7 +112,8 @@ export function FaqArquivo() {
                 href={whats}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="relative mt-6 inline-flex min-h-[44px] w-full items-center justify-center rounded-[3px] bg-fossil px-5 text-[11.5px] font-semibold uppercase tracking-[0.14em] text-osso transition-colors hover:bg-[#3c4a30] sm:w-auto"
+                data-whats-cta="faq"
+                className="relative mt-6 inline-flex min-h-[44px] w-full items-center justify-center rounded-[3px] bg-fossil px-5 text-[11.5px] font-semibold uppercase tracking-[0.14em] text-osso transition-colors hover:bg-[#3c4a30] focus-visible:outline-2 focus-visible:outline-offset-2 sm:w-auto"
               >
                 Perguntar no WhatsApp
               </a>

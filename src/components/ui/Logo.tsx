@@ -18,7 +18,7 @@ export function Logo({ className, compacto = true }: LogoProps) {
   return (
     <span
       className={cn(
-        "flex select-none items-center gap-2.5 leading-none",
+        "flex select-none items-center gap-3 leading-none",
         className,
       )}
     >
