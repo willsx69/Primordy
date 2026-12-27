@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import { Esqueleto } from "@/components/ui/Esqueleto";
+import { BLUR_DATA_URL } from "@/data/imagens-blur";
 import { cn } from "@/lib/utils";
 
 interface FotoKitProps {
@@ -21,6 +22,7 @@ interface FotoKitProps {
  */
 export function FotoKit({ src, alt, sizes, prioridade, className }: FotoKitProps) {
   const [pronta, setPronta] = useState(false);
+  const blur = BLUR_DATA_URL[src];
 
   return (
     <div className={cn("relative h-full w-full", className)}>
@@ -31,6 +33,8 @@ export function FotoKit({ src, alt, sizes, prioridade, className }: FotoKitProps
         fill
         sizes={sizes}
         priority={prioridade}
+        placeholder={blur ? "blur" : "empty"}
+        blurDataURL={blur}
         onLoad={() => setPronta(true)}
         onError={() => setPronta(true)}
         className={cn(

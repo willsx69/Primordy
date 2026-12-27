@@ -4,6 +4,7 @@ import { Home, Layers } from "lucide-react";
 import { Botao } from "@/components/ui/Botao";
 import { Logo } from "@/components/ui/Logo";
 import { Container } from "@/components/ui/Container";
+import { BLUR_DATA_URL } from "@/data/imagens-blur";
 
 export const metadata: Metadata = {
   title: "Página não encontrada",
@@ -22,12 +23,14 @@ export default function NaoEncontrado() {
     <main className="relative isolate flex min-h-dvh flex-col justify-center overflow-hidden bg-pergaminho py-24">
       {/* Fundo — cena das areias com bússola e amonita */}
       <Image
-        src="/erro-404-nas-areias-do-tempo.png"
+        src="/img/erro-404-nas-areias-do-tempo.webp"
         alt=""
         aria-hidden="true"
         fill
         priority
         sizes="100vw"
+        placeholder="blur"
+        blurDataURL={BLUR_DATA_URL["/img/erro-404-nas-areias-do-tempo.webp"]}
         className="object-cover object-center"
       />
       <div
