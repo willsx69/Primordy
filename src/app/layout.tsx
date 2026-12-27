@@ -72,7 +72,9 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: siteConfig.marca.nome }],
   creator: siteConfig.marca.nome,
-  alternates: { canonical: "/" },
+  // Atenção: NUNCA colocar `alternates.canonical` aqui — páginas que não o
+  // redefinem herdariam "/"/home. Canonical é definido página a página
+  // (home em page.tsx; /kits/[slug] e /em-breve nos seus segmentos).
   openGraph: {
     type: "website",
     url: siteConfig.dominio,

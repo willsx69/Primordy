@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import type { Metadata } from "next";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { FloatingWhatsApp } from "@/components/layout/FloatingWhatsApp";
@@ -8,6 +9,10 @@ import { MonteSeuKit } from "@/components/kitbuilder/MonteSeuKit";
 import { FaqArquivo } from "@/components/sections/FaqArquivo";
 import { SobrePRIMORDY } from "@/components/sections/SobrePRIMORDY";
 import { ProvaSocial } from "@/components/sections/ProvaSocial";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
 
 export default function Home() {
   return (
