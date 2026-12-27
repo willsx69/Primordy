@@ -16,8 +16,14 @@ export const siteConfig = {
       "Papelaria autoral e colecionáveis inspirados em história natural, paleontologia, mitologia, folclore e mundos antigos.",
   },
 
-  /** Domínio de publicação — usado em SEO, Open Graph e sitemap. */
-  dominio: "https://primordy.com.br",
+  /**
+   * Domínio de publicação — usado em SEO, Open Graph e sitemap.
+   * TODO(mudança de domínio): quando primordy.com.br estiver apontando para a
+   * Vercel (nameservers ns1/ns2.vercel-dns.com no registro.br), trocar para
+   * "https://primordy.com.br". Enquanto o DNS não for atualizado, o domínio
+   * próprio serve outro app e os metadados devem refletir a URL real.
+   */
+  dominio: "https://primordy.vercel.app",
 
   /**
    * Número do WhatsApp com código do país, somente dígitos (ex.: 5511999999999).
@@ -40,10 +46,41 @@ export const siteConfig = {
    */
   faixasDeOrcamento: [] as string[],
 
+  /**
+   * Informações comerciais por kit — fonte única, exibidas no modal e nas
+   * páginas /kits/[slug]. REGRAS DA MARCA: nada aqui é inventado. Campos
+   * vazios aparecem como "A confirmar no atendimento".
+   * Preencher quando a marca confirmar os dados reais.
+   */
+  comercial: {
+    /** Prazo médio de produção, ex.: "15 a 20 dias úteis após confirmação". */
+    prazoProducao: "",
+    /** Como o produto chega ao cliente, ex.: "Envio para todo o Brasil". */
+    entrega: "",
+    /** Formas de pagamento aceitas no atendimento, ex.: "Pix, cartão...". */
+    formasPagamento: "",
+    /** O que pode ser personalizado num kit, ex.: "cores, itens, dedicatórias". */
+    personalizacao: "",
+    /** Cidade/UF de origem da produção (transparência + confiança). */
+    cidadeOrigem: "",
+  },
+
+  /**
+   * Depoimentos reais de clientes — exibidos na seção de prova social
+   * somente quando cadastrados. Nunca preencher com texto inventado.
+   */
+  depoimentos: [] as Array<{
+    texto: string;
+    autoria: string;
+    /** Kit ou coleção citada (opcional). */
+    referencia?: string;
+  }>,
+
   navegacao: [
     { rotulo: "Início", href: "#inicio" },
     { rotulo: "Coleções", href: "#colecoes" },
     { rotulo: "Monte seu kit", href: "#monte-seu-kit" },
+    { rotulo: "Dúvidas", href: "#faq" },
     { rotulo: "Sobre a PRIMORDY", href: "#sobre" },
   ],
 } as const;

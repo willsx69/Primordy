@@ -2,11 +2,14 @@ import type { Metadata, Viewport } from "next";
 import {
   Cormorant_Garamond,
   IBM_Plex_Mono,
+  Inter,
   Source_Sans_3,
 } from "next/font/google";
 import { siteConfig } from "@/config/site.config";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { Toaster } from "@/components/ui/sonner";
+import { RastreamentoWhats } from "@/components/layout/RastreamentoWhats";
+import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import { cn } from "@/lib/utils";
 
@@ -16,6 +19,7 @@ import { cn } from "@/lib/utils";
 /** Títulos, chamadas e elementos editoriais. */
 const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
+  style: ["normal", "italic"],
   variable: "--font-cormorant",
   display: "swap",
 });
@@ -24,6 +28,13 @@ const cormorant = Cormorant_Garamond({
 const sourceSans = Source_Sans_3({
   subsets: ["latin"],
   variable: "--font-source-sans",
+  display: "swap",
+});
+
+/** Tipografia secundária do convite de pré-lançamento. */
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-google-inter",
   display: "swap",
 });
 
@@ -91,17 +102,29 @@ export const viewport: Viewport = {
 
 const jsonLd = {
   "@context": "https://schema.org",
-  "@type": "Organization",
-  name: siteConfig.marca.nome,
-  description: siteConfig.marca.descricao,
-  url: siteConfig.dominio,
-  sameAs: [siteConfig.instagram.url],
-  slogan: siteConfig.marca.frase,
-  contactPoint: {
-    "@type": "ContactPoint",
-    contactType: "customer service",
-    availableLanguage: "Portuguese",
-  },
+  "@graph": [
+    {
+      "@type": "Organization",
+      name: siteConfig.marca.nome,
+      description: siteConfig.marca.descricao,
+      url: siteConfig.dominio,
+      sameAs: [siteConfig.instagram.url],
+      slogan: siteConfig.marca.frase,
+      logo: `${siteConfig.dominio}/apple-icon`,
+      contactPoint: {
+        "@type": "ContactPoint",
+        contactType: "customer service",
+        availableLanguage: "Portuguese",
+      },
+    },
+    {
+      "@type": "WebSite",
+      name: `${siteConfig.marca.nome} — ${siteConfig.marca.assinatura}`,
+      url: siteConfig.dominio,
+      inLanguage: "pt-BR",
+      publisher: { "@type": "Organization", name: siteConfig.marca.nome },
+    },
+  ],
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -113,6 +136,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         "h-full antialiased",
         cormorant.variable,
         sourceSans.variable,
+        inter.variable,
         plexMono.variable,
         "font-sans",
       )}
@@ -130,7 +154,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           Pular para o conteúdo
         </a>
         {children}
+        <RastreamentoWhats />
         <Toaster position="bottom-center" />
+        <Analytics />
         </body>
       </TooltipProvider>
     </html>

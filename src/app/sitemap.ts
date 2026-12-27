@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { siteConfig } from "@/config/site.config";
+import { todosKits } from "@/data/catalog";
 
 /**
  * sitemap é um Route Handler já cacheado por padrão pelo Next.
@@ -12,5 +13,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 1,
     },
+    ...todosKits.map((kit) => ({
+      url: `${siteConfig.dominio}/kits/${kit.slug}`,
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+    })),
   ];
 }

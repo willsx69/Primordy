@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { FloatingWhatsApp } from "@/components/layout/FloatingWhatsApp";
@@ -6,6 +7,7 @@ import { CatalogoColecoes } from "@/components/catalog/CatalogoColecoes";
 import { MonteSeuKit } from "@/components/kitbuilder/MonteSeuKit";
 import { FaqArquivo } from "@/components/sections/FaqArquivo";
 import { SobrePRIMORDY } from "@/components/sections/SobrePRIMORDY";
+import { ProvaSocial } from "@/components/sections/ProvaSocial";
 
 export default function Home() {
   return (
@@ -13,9 +15,15 @@ export default function Home() {
       <Header />
       <main id="conteudo" className="flex-1">
         <Hero />
-        <CatalogoColecoes />
-        <MonteSeuKit />
+        {/* useSearchParams exige borda de Suspense em rotas estáticas */}
+        <Suspense fallback={null}>
+          <CatalogoColecoes />
+        </Suspense>
+        <Suspense fallback={null}>
+          <MonteSeuKit />
+        </Suspense>
         <FaqArquivo />
+        <ProvaSocial />
         <SobrePRIMORDY />
       </main>
       <Footer />
