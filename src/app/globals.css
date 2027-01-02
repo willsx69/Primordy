@@ -9,27 +9,29 @@
    Tokens de identidade (Tailwind v4 → variáveis CSS em :root)
 
    Distribuição visual planejada:
-   - 60% Pergaminho (#F2E8D0) e Osso (#E6DDC9)
+   - 60% Pergaminho (#FAF4E6) e Osso (#ECE1C8)
    - 30% Preto Mineral, Marrom Ancestral, Verde Fóssil, Pedra
    - 10% Terracota e Âmbar (destes e ações)
    ============================================================ */
 
 @theme {
-  --color-pergaminho: #f2e8d0;
-  --color-mineral: #211c18;
-  --color-osso: #e6ddc9;
-  --color-ancestral: #5c3d2a;
-  --color-fossil: #4a5a3c;
-  /* Terracota escurecida p/ contraste AA sobre Pergaminho (era #a94f2f) */
-  --color-terracota: #9a4526;
-  /* Âmbar escurecido p/ texto legível (era #c8861a) */
-  --color-ambar: #8a5a0a;
-  /* Pedra escurecida p/ texto secundário (era #8c8576) */
-  --color-pedra: #6b6558;
+  --color-pergaminho: #faf4e6;
+  --color-mineral: #1a1512;
+  --color-osso: #ece1c8;
+  --color-ancestral: #43291a;
+  --color-fossil: #35482a;
+  /* Terracota escurecida p/ contraste AA sobre Pergaminho */
+  --color-terracota: #8a3819;
+  /* Âmbar escurecido p/ texto legível */
+  --color-ambar: #734805;
+  /* Pedra escurecida p/ texto secundário */
+  --color-pedra: #544e42;
   /* Paleta do convite de pré-lançamento (página /em-breve) */
   --color-marfim: #f1e8e2;
   --color-ouro: #a39649;
   --color-sepia: #968875;
+  /* Dourado dos fundos escuros: rótulos, números e ícones */
+  --color-dourado: #e3b55a;
 }
 
 /* Tipografia — famílias definidas via next/font no layout.tsx */
@@ -109,9 +111,31 @@
     background-color: color-mix(in srgb, var(--color-ambar) 35%, transparent);
   }
 
+  /* Títulos em Cormorant Garamond seguem em peso 600 (semibold) — a fonte
+     variável cobre 300–700 via next/font; utilitários de peso explícitos
+     (font-medium/font-bold) continuam vencendo por cascata. */
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-weight: 600;
+  }
+  .font-display {
+    font-weight: 600;
+  }
+
   :focus-visible {
     outline: 2px solid var(--color-terracota);
     outline-offset: 3px;
+  }
+
+  /* Foco visível também sobre fundos escuros (Fóssil, Mineral, Ancestral) */
+  .secao-escura :focus-visible {
+    outline-color: var(--color-dourado);
+  }
+  /* ...exceto dentro de painéis claros, onde o terracota segue visível */
+  .secao-escura .painel-claro :focus-visible {
+    outline-color: var(--color-terracota);
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -138,12 +162,12 @@
 @layer components {
   /* Pequenos rótulos de arquivo: caixa alta, entreletra larga. */
   .eyebrow {
-    @apply font-mono text-[11px] uppercase tracking-[0.22em] text-mineral/55;
+    @apply font-mono text-[13px] font-medium uppercase tracking-[0.08em] text-mineral/80;
   }
 
   /* Numeração de catálogo (código de kit, etiqueta de prancha). */
   .catalogo {
-    @apply font-mono text-[10px] uppercase tracking-[0.18em];
+    @apply font-mono text-[13px] font-medium uppercase tracking-[0.08em];
   }
 
   /* Linha divisória fina de arquivo. */
@@ -203,26 +227,26 @@
 
 :root {
   /* superfícies: Pergaminho / Osso */
-  --background: #f2e8d0;
-  --foreground: #211c18;
-  --card: #e6ddc9;
-  --card-foreground: #211c18;
+  --background: #faf4e6;
+  --foreground: #1a1512;
+  --card: #ece1c8;
+  --card-foreground: #1a1512;
   --popover: #f6efdd;
-  --popover-foreground: #211c18;
+  --popover-foreground: var(--color-mineral);
 
   /* ações: Terracota (AA) */
-  --primary: #9a4526;
+  --primary: #8a3819;
   --primary-foreground: #f6efdd;
 
   /* secundário: Osso / Marrom Ancestral */
-  --secondary: #e6ddc9;
-  --secondary-foreground: #5c3d2a;
+  --secondary: var(--color-osso);
+  --secondary-foreground: var(--color-ancestral);
 
   /* textos suavizados (Pedra escurecida — contraste AA) */
-  --muted: #e6ddc9;
-  --muted-foreground: #6e6759;
+  --muted: var(--color-osso);
+  --muted-foreground: #544e42;
   --accent: #f6efdd;
-  --accent-foreground: #5c3d2a;
+  --accent-foreground: var(--color-ancestral);
 
   /* alerta */
   --destructive: #7d3a1f;
@@ -230,14 +254,14 @@
   /* linhas e anéis */
   --border: #cfc5ac;
   --input: #b8ad92;
-  --ring: #9a4526;
+  --ring: #8a3819;
 
   /* pigmentos do acervo */
-  --chart-1: #8a5a0a;
-  --chart-2: #4a5a3c;
-  --chart-3: #5c3d2a;
-  --chart-4: #9a4526;
-  --chart-5: #6b6558;
+  --chart-1: var(--color-ambar);
+  --chart-2: var(--color-fossil);
+  --chart-3: var(--color-ancestral);
+  --chart-4: var(--color-terracota);
+  --chart-5: var(--color-pedra);
 
   /* cantos de arquivo — angulares */
   --radius: 0.25rem;

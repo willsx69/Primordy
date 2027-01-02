@@ -88,7 +88,7 @@ export function FloatingWhatsApp() {
       transition={{ duration: reduz ? 0 : 0.28, ease: [0.22, 0.61, 0.36, 1] }}
       whileHover={reduz ? undefined : { scale: 1.05 }}
       whileTap={{ scale: 0.96 }}
-      className="fixed bottom-[max(1.25rem,env(safe-area-inset-bottom))] right-[max(1.25rem,env(safe-area-inset-right))] z-40 flex size-[52px] items-center justify-center rounded-full bg-fossil text-osso shadow-[0_6px_20px_rgba(33,28,24,0.28)] ring-1 ring-black/5 focus-visible:outline-2 focus-visible:outline-offset-2"
+      className="fixed bottom-[max(1.25rem,env(safe-area-inset-bottom))] right-[max(1.25rem,env(safe-area-inset-right))] z-40 flex size-[52px] items-center justify-center rounded-full border-2 border-pergaminho bg-fossil text-osso shadow-[0_6px_20px_rgba(33,28,24,0.28)] ring-1 ring-black/5 focus-visible:outline-2 focus-visible:outline-offset-2"
     >
       <WhatsAppIcon className="size-[26px]" />
       <span className="sr-only">Falar no WhatsApp</span>

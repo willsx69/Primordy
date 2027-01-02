@@ -16,9 +16,10 @@ import { cn } from "@/lib/utils";
 
 /* ── Tipografia institucional (self-hosted via next/font) ────────────── */
 
-/** Títulos, chamadas e elementos editoriais. */
+/** Títulos, chamadas e elementos editoriais. Fonte variável 300–700 via next/font (peso 600 carregado). */
 const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
+  weight: "variable",
   style: ["normal", "italic"],
   variable: "--font-cormorant",
   display: "swap",
@@ -100,7 +101,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#F2E8D0",
+  themeColor: "#faf4e6",
 };
 
 /* ── Dados estruturados ──────────────────────────────────────────────── */

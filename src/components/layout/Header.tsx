@@ -1,9 +1,12 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import { motion, AnimatePresence, useReducedMotion } from "motion/react";
 import { Logo } from "@/components/ui/Logo";
+import { Botao } from "@/components/ui/Botao";
 import { InstagramIcon, WhatsAppIcon } from "@/components/ui/icons";
 import { Container } from "@/components/ui/Container";
 import { siteConfig } from "@/config/site.config";
@@ -43,6 +46,9 @@ export function Header() {
 
   const linkWhats = montarLinkWhatsApp(mensagemContatoGeral());
 
+  /** Página atual === href exato (itens com âncora nunca ficam "ativos"). */
+  const caminho = usePathname();
+
   return (
     <header
       className={cn(
@@ -53,25 +59,39 @@ export function Header() {
       )}
       style={{ height: ALTURA_HEADER }}
     >
-      <Container className="flex h-full items-center justify-between">
-        <a
-          href="#inicio"
+      <Container
+        tamanho="ampla"
+        className="flex h-full items-center justify-between"
+      >
+        <Link
+          href="/#inicio"
           className="flex min-h-[44px] items-center rounded-[3px] focus-visible:outline-2"
           aria-label={`${siteConfig.marca.nome} — início`}
         >
           <Logo />
-        </a>
+        </Link>
 
-        <nav aria-label="Navegação principal" className="hidden md:block">
+        <nav aria-label="Navegação principal" className="hidden lg:block">
           <ul className="flex items-center gap-7">
             {siteConfig.navegacao.map((item) => (
               <li key={item.href}>
                 <a
                   href={item.href}
-                  className="group relative py-2 text-[13px] font-medium tracking-wide text-mineral/75 transition-colors hover:text-mineral"
+                  aria-current={caminho === item.href ? "page" : undefined}
+                  className={cn(
+                    "group relative py-2 text-base font-medium tracking-wide transition-colors hover:text-mineral",
+                    caminho === item.href
+                      ? "text-terracota"
+                      : "text-mineral/80",
+                  )}
                 >
                   {item.rotulo}
-                  <span className="absolute inset-x-0 -bottom-px h-px origin-left scale-x-0 bg-terracota transition-transform duration-200 group-hover:scale-x-100" />
+                  <span
+                    className={cn(
+                      "absolute inset-x-0 -bottom-px h-px origin-left bg-terracota transition-transform duration-200 group-hover:scale-x-100",
+                      caminho === item.href ? "scale-x-100" : "scale-x-0",
+                    )}
+                  />
                 </a>
               </li>
             ))}
@@ -105,7 +125,7 @@ export function Header() {
             aria-label={aberto ? "Fechar menu" : "Abrir menu"}
             aria-expanded={aberto}
             aria-controls="menu-mobile"
-            className="inline-flex size-11 items-center justify-center rounded-[3px] border border-pedra/50 text-mineral transition-colors hover:border-terracota hover:text-terracota md:hidden"
+            className="inline-flex size-11 items-center justify-center rounded-[3px] border border-pedra/50 text-mineral transition-colors hover:border-terracota hover:text-terracota lg:hidden"
           >
             {aberto ? <X className="size-5" /> : <Menu className="size-5" />}
           </button>
@@ -118,14 +138,17 @@ export function Header() {
           <motion.div
             id="menu-mobile"
             ref={refMenu}
-            className="absolute inset-x-0 top-full origin-top border-b border-pedra/40 bg-pergaminho md:hidden"
+            className="absolute inset-x-0 top-full origin-top border-b border-pedra/40 bg-pergaminho lg:hidden"
             style={{ height: `calc(100dvh - ${ALTURA_HEADER}px)` }}
             initial={reduz ? { opacity: 0 } : { opacity: 0, y: -8 }}
             animate={reduz ? { opacity: 1 } : { opacity: 1, y: 0 }}
             exit={reduz ? { opacity: 0 } : { opacity: 0, y: -8 }}
             transition={{ duration: 0.25, ease: [0.22, 0.61, 0.36, 1] }}
           >
-            <Container className="flex h-full flex-col pt-6">
+            <Container
+              tamanho="ampla"
+              className="flex h-full flex-col pt-6"
+            >
               <nav aria-label="Navegação principal (móvel)">
                 <ul className="flex flex-col divide-y divide-pedra/30 border-y border-pedra/30">
                   {siteConfig.navegacao.map((item) => (
@@ -143,17 +166,17 @@ export function Header() {
                 </ul>
               </nav>
 
-              <a
+              <Botao
                 href={linkWhats}
                 target="_blank"
                 rel="noopener noreferrer"
                 data-whats-cta="menu-mobile"
                 onClick={() => setAberto(false)}
-                className="mt-8 inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-[3px] bg-fossil px-6 text-[13px] font-semibold uppercase tracking-[0.14em] text-osso transition-colors hover:bg-[#3c4a30] focus-visible:outline-2 focus-visible:outline-offset-2"
+                variante="whatsapp"
+                className="mt-8 w-full"
               >
-                <WhatsAppIcon className="size-5" />
                 Falar no WhatsApp
-              </a>
+              </Botao>
 
               <p className="eyebrow mt-auto pb-8 text-pedra">
                 {siteConfig.marca.frase}

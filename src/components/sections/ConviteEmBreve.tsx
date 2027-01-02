@@ -51,7 +51,7 @@ function Digito({ valor, reduz }: { valor: number | null; reduz: boolean }) {
           animate={{ y: 0, opacity: 1 }}
           exit={reduz ? { opacity: 0 } : { y: "-38%", opacity: 0 }}
           transition={{ duration: 0.5, ease: [0.22, 0.61, 0.36, 1] }}
-          className="block font-display text-[64px] leading-[1.05] font-medium italic text-ouro tabular-nums sm:text-[84px] lg:text-[104px]"
+          className="block font-display text-[64px] leading-[1.05] font-semibold italic text-ouro tabular-nums sm:text-[84px] lg:text-[104px]"
         >
           {texto}
         </motion.span>
@@ -86,7 +86,7 @@ function Contagem() {
         </p>
         <Link
           href="/"
-          className="font-inter text-[11px] font-medium tracking-[0.28em] text-sepia uppercase transition-colors hover:text-ouro"
+          className="font-inter text-[13px] font-medium tracking-[0.08em] text-ancestral uppercase transition-colors hover:text-ouro"
         >
           Explorar a coleção&nbsp;&rarr;
         </Link>
@@ -98,7 +98,7 @@ function Contagem() {
     <dl
       role="timer"
       aria-live="off"
-      className="flex items-start justify-center gap-5 sm:gap-8 lg:gap-10"
+      className="flex items-start justify-center gap-4 sm:gap-8 lg:gap-10"
     >
       <span className="sr-only">{descricao}</span>
       {UNIDADES.map(({ label }, i) => (
@@ -111,7 +111,7 @@ function Contagem() {
           )}
           <div className="flex flex-col items-center gap-3 sm:gap-4">
             <Digito valor={valores ? valores[i] : null} reduz={reduz} />
-            <dt className="font-inter text-[10px] font-medium tracking-[0.32em] text-sepia uppercase sm:text-[11px]">
+            <dt className="font-inter text-[13px] font-medium tracking-[0.08em] text-ancestral uppercase">
               {label}
             </dt>
           </div>
@@ -143,7 +143,7 @@ function MenuConvite() {
 
   const itens = siteConfig.navegacao.map((item) => ({
     ...item,
-    href: `/${item.href}`,
+    href: item.href.startsWith("/") ? item.href : `/${item.href}`,
   }));
 
   return (
@@ -188,7 +188,7 @@ function MenuConvite() {
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => setAberto(false)}
-                  className="inline-flex min-h-[44px] items-center gap-2 font-inter text-[11px] font-medium tracking-[0.28em] text-sepia uppercase transition-colors hover:text-ouro"
+                  className="inline-flex min-h-[44px] items-center gap-2 font-inter text-[13px] font-medium tracking-[0.08em] text-ancestral uppercase transition-colors hover:text-ouro"
                 >
                   <WhatsAppIcon className="size-4" />
                   Falar no WhatsApp
@@ -235,7 +235,7 @@ export function ConviteEmBreve() {
             <span className="font-display text-[20px] font-semibold tracking-[0.42em] text-ancestral sm:text-[22px]">
               {siteConfig.marca.nome}
             </span>
-            <span className="font-inter text-[8px] font-medium tracking-[0.34em] text-sepia uppercase">
+            <span className="font-inter text-[11px] font-medium tracking-[0.12em] text-ancestral/80 uppercase">
               {siteConfig.marca.assinatura}
             </span>
           </Link>
@@ -253,7 +253,7 @@ export function ConviteEmBreve() {
       >
         <motion.p
           variants={agenda}
-          className="font-display text-[17px] italic text-sepia sm:text-[19px]"
+          className="font-display text-[17px] italic text-ancestral sm:text-[19px]"
         >
           uma nova descoberta está chegando
         </motion.p>
@@ -277,10 +277,10 @@ export function ConviteEmBreve() {
             aria-hidden="true"
             className="inline-block size-[6px] rotate-45 border border-ouro/70"
           />
-          <p className="font-inter text-[11px] font-medium tracking-[0.32em] text-sepia uppercase">
+          <p className="font-inter text-[13px] font-medium tracking-[0.14em] text-ancestral uppercase">
             24 de dezembro de 2026
           </p>
-          <p className="max-w-[34ch] font-display text-[18px] italic leading-relaxed text-sepia/90 sm:text-[20px]">
+          <p className="max-w-[34ch] font-display text-[18px] italic leading-relaxed text-ancestral/90 sm:text-[20px]">
             Prepare-se para explorar nosso arquivo de descobertas.
           </p>
         </motion.div>
@@ -294,7 +294,7 @@ export function ConviteEmBreve() {
         transition={{ delay: 0.8, duration: 1.1 }}
         className="border-t border-ouro/25 py-7"
       >
-        <p className="text-center font-inter text-[10px] font-medium tracking-[0.38em] text-sepia/80 uppercase">
+        <p className="text-center font-inter text-[13px] font-medium tracking-[0.14em] text-ancestral/80 uppercase">
           Feito para os curiosos
         </p>
       </motion.footer>

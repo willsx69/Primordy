@@ -11,6 +11,8 @@ interface SectionHeadingProps {
   descricao?: ReactNode;
   /** Ação alinhada à direita (desktop). */
   acao?: ReactNode;
+  /** Cabeçalho sobre fundo escuro — títulos pergaminho, rótulos dourado. */
+  escura?: boolean;
   className?: string;
 }
 
@@ -24,24 +26,38 @@ export function SectionHeading({
   titulo,
   descricao,
   acao,
+  escura,
   className,
 }: SectionHeadingProps) {
   return (
     <header className={cn("flex flex-col gap-5", className)}>
       <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
-        <Eyebrow className="min-w-0">{`Seção ${numero} — ${rotulo}`}</Eyebrow>
+        <Eyebrow escura={escura} className="min-w-0">{`Seção ${numero} — ${rotulo}`}</Eyebrow>
         <span
           aria-hidden="true"
-          className="hidden h-px flex-1 bg-pedra/40 lg:block"
+          className={cn(
+            "hidden h-px flex-1 lg:block",
+            escura ? "bg-pergaminho/25" : "bg-pedra/40",
+          )}
         />
         {acao && <div className="shrink-0">{acao}</div>}
       </div>
       <div className="flex flex-col items-start gap-4 md:flex-row md:items-end md:justify-between">
-        <h2 className="max-w-xl font-display text-[34px] leading-[1.06] font-medium tracking-[-0.01em] text-ancestral sm:text-[44px]">
+        <h2
+          className={cn(
+            "max-w-xl font-display text-[34px] leading-[1.06] font-semibold tracking-[-0.01em] sm:text-[44px]",
+            escura ? "text-pergaminho" : "text-ancestral",
+          )}
+        >
           {titulo}
         </h2>
         {descricao && (
-          <p className="max-w-md text-[15px] leading-relaxed text-mineral/65">
+          <p
+            className={cn(
+              "max-w-md text-[17px] leading-[1.6]",
+              escura ? "text-pergaminho/85" : "text-mineral/85",
+            )}
+          >
             {descricao}
           </p>
         )}

@@ -75,7 +75,7 @@ describe("mensagens de catálogo", () => {
       mensagemSolicitarKit(kit),
       mensagemKitPersonalizado({
         nome: "Ana",
-        tema: "Fósseis",
+        tema: "Fósseis e paleontologia",
         itens: [],
         quantidade: 1,
       }),
@@ -88,35 +88,41 @@ describe("mensagens de catálogo", () => {
 describe("mensagemKitPersonalizado", () => {
   const base = {
     nome: "Ana",
-    tema: "Fósseis",
+    tema: "Fósseis e paleontologia",
     itens: ["Agendas", "", "Adesivos"],
     quantidade: 2,
   };
 
-  it("remove campos opcionais vazios", () => {
+  it("traz um dado por linha, na ordem do protótipo", () => {
     const msg = mensagemKitPersonalizado(base);
-    expect(msg).not.toContain("Tipo:");
-    expect(msg).not.toContain("Observações:");
-  });
-
-  it("filtra itens vazios e junta por vírgula", () => {
-    expect(mensagemKitPersonalizado(base)).toContain("Itens: Agendas, Adesivos");
+    expect(msg).toContain("Nome: Ana");
+    expect(msg).toContain("Tema: Fósseis e paleontologia");
+    expect(msg).toContain("Itens: Agendas, Adesivos");
+    expect(msg).toContain("Quantidade: 2 kits");
   });
 
   it("pluraliza a quantidade de kits", () => {
-    expect(mensagemKitPersonalizado(base)).toContain("Quantidade: 2 kits");
     expect(
       mensagemKitPersonalizado({ ...base, quantidade: 1 }),
     ).toContain("Quantidade: 1 kit");
   });
 
-  it("registra orçamento como 'A combinar' quando ausente", () => {
-    expect(mensagemKitPersonalizado(base)).toContain(
-      "Orçamento: A combinar.",
-    );
-    expect(
-      mensagemKitPersonalizado({ ...base, orcamento: "Até R$ 150" }),
-    ).toContain("Orçamento: Até R$ 150");
+  it("usa os padrões do protótipo para opcionais vazios", () => {
+    const msg = mensagemKitPersonalizado(base);
+    expect(msg).not.toContain("Tipo");
+    expect(msg).toContain("Cores / estilo: A definir");
+    expect(msg).toContain("Observações: Nenhuma");
+  });
+
+  it("junta cor escolhida e descrição livre na linha Cores / estilo", () => {
+    const msg = mensagemKitPersonalizado({
+      ...base,
+      cor: "Terracota",
+      estilo: "tons terrosos",
+      observacoes: "presente de aniversário",
+    });
+    expect(msg).toContain("Cores / estilo: Terracota, tons terrosos");
+    expect(msg).toContain("Observações: presente de aniversário");
   });
 
   it("inclui o kit de referência quando o formulário veio de 'Personalizar este kit'", () => {

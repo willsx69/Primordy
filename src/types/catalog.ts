@@ -51,6 +51,13 @@ export interface Kit {
   imagens?: ImagemKit[];
   /** Preço. Vazio/ausente => campo ocultado. Nunca exibir preço inventado. */
   preco?: string;
+  /**
+   * Preço "a partir de", em reais (ex.: 79.9). `null` => exibir "Sob consulta".
+   * Exibido no cartão do catálogo; formatado via Intl (BRL) na UI.
+   */
+  precoAPartirDe?: number | null;
+  /** Kit em destaque na página inicial (vitrine de 3). */
+  destaque?: boolean;
   /** Disponibilidade. Ausente => tratado como "sob_consulta". */
   status?: StatusKit;
   /** Motivo da prancha ilustrativa usada como identidade visual do card. */

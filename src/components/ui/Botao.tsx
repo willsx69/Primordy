@@ -1,51 +1,76 @@
 import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ReactNode } from "react";
+import { ArrowRight } from "lucide-react";
+import { WhatsAppIcon } from "@/components/ui/icons";
 import { cn } from "@/lib/utils";
 
 export type VarianteBotao =
-  | "primario" // terracota — CTA principal
-  | "fossil" // verde fóssil — WhatsApp
-  | "contorno" // secundário editorial
-  | "fantasma"; // discreto / texto
-
-type Tamanho = "sm" | "md" | "lg";
+  | "primario" // terracota — CTA principal em fundo claro
+  | "secundario" // contorno ancestral — secundário
+  | "whatsapp" // verde fóssil — atendimento (ícone à esquerda)
+  | "dourado"; // dourado — CTA sobre fundo escuro
 
 interface BaseProps {
   children: ReactNode;
   variante?: VarianteBotao;
-  tamanho?: Tamanho;
+  /** Seta à direita — apenas em botões que levam a outra página/seção. */
+  seta?: boolean;
   larguraTotal?: boolean;
   className?: string;
 }
 
-const base =
-  "group inline-flex items-center justify-center gap-2 rounded-[3px] font-semibold uppercase tracking-[0.14em] transition-all duration-200 select-none min-h-[44px] focus-visible:outline-2";
+/*
+ * Movimento em 200ms: hover eleva 3px com sombra suave (a seta anda 5px);
+ * clique assenta e encolhe a 95%. O `hover:` do Tailwind v4 já só vale em
+ * aparelhos com mouse (@media (hover: hover)); com prefers-reduced-motion os
+ * transforms/sombras são suprimidos (motion-safe) e sobra apenas a troca de
+ * cor, que segue o `transition-all`.
+ */
+const base = cn(
+  "group/botao inline-flex min-h-[48px] items-center justify-center gap-2.5",
+  "whitespace-nowrap rounded-full bg-transparent px-7 text-[16px] font-semibold",
+  "select-none transition-all duration-200",
+  "motion-safe:hover:-translate-y-[3px] motion-safe:hover:shadow-[0_10px_24px_rgba(26,21,18,0.22)]",
+  "motion-safe:active:translate-y-0 motion-safe:active:scale-95",
+  "focus-visible:outline-3 focus-visible:outline-offset-3",
+  "disabled:cursor-not-allowed disabled:opacity-55",
+);
 
 const variantes: Record<VarianteBotao, string> = {
   primario:
-    "bg-terracota text-osso hover:bg-[#7d3a1f] active:translate-y-px shadow-[0_1px_0_rgba(33,28,24,0.18)]",
-  fossil:
-    "bg-fossil text-osso hover:bg-[#3c4a30] active:translate-y-px shadow-[0_1px_0_rgba(33,28,24,0.18)]",
-  contorno:
-    "border border-pedra/70 text-mineral hover:border-terracota hover:text-terracota bg-transparent",
-  fantasma: "text-ancestral hover:text-terracota bg-transparent min-h-[40px]",
+    "bg-terracota text-pergaminho hover:bg-ancestral focus-visible:outline-ambar",
+  secundario:
+    "border-2 border-ancestral text-ancestral hover:bg-ancestral hover:text-pergaminho focus-visible:outline-ambar",
+  whatsapp:
+    "bg-fossil text-pergaminho hover:bg-[#2b3b22] focus-visible:outline-ambar",
+  dourado:
+    "bg-dourado text-mineral hover:bg-pergaminho focus-visible:outline-pergaminho",
 };
 
-const tamanhos: Record<Tamanho, string> = {
-  sm: "px-4 text-[11px] min-h-[40px]",
-  md: "px-5 text-[12px]",
-  lg: "px-7 text-[13px] min-h-[50px]",
-};
+function corpo({
+  children,
+  variante,
+  seta,
+}: BaseProps): ReactNode {
+  return (
+    <>
+      {variante === "whatsapp" && (
+        <WhatsAppIcon className="size-[18px] shrink-0" aria-hidden="true" />
+      )}
+      {children}
+      {seta && (
+        <ArrowRight
+          className="size-[18px] shrink-0 transition-transform duration-200 motion-safe:group-hover/botao:translate-x-[5px]"
+          aria-hidden="true"
+        />
+      )}
+    </>
+  );
+}
 
-function classesBotao({
-  variante = "primario",
-  tamanho = "md",
-  larguraTotal,
-  className,
-}: BaseProps): string {
+function classesBotao({ variante, larguraTotal, className }: BaseProps): string {
   return cn(
     base,
-    variantes[variante],
-    tamanhos[tamanho],
+    variantes[variante ?? "primario"],
     larguraTotal && "w-full",
     className,
   );
@@ -57,21 +82,20 @@ type BotaoButtonProps = BaseProps &
   ButtonHTMLAttributes<HTMLButtonElement> & { href?: undefined };
 
 export function Botao(props: BotaoLinkProps | BotaoButtonProps) {
-  const {
+  const { children, variante, seta, larguraTotal, className, ...rest } = props;
+  const classes = classesBotao({
     children,
     variante,
-    tamanho,
+    seta,
     larguraTotal,
     className,
-    ...rest
-  } = props;
-  const classes = classesBotao({ children, variante, tamanho, larguraTotal, className });
+  });
 
   if ("href" in props && props.href !== undefined) {
     const { href, ...anchorRest } = rest as AnchorHTMLAttributes<HTMLAnchorElement>;
     return (
       <a className={classes} href={href} {...anchorRest}>
-        {children}
+        {corpo({ children, variante, seta })}
       </a>
     );
   }
@@ -82,7 +106,7 @@ export function Botao(props: BotaoLinkProps | BotaoButtonProps) {
       type={(rest as ButtonHTMLAttributes<HTMLButtonElement>).type ?? "button"}
       {...(rest as ButtonHTMLAttributes<HTMLButtonElement>)}
     >
-      {children}
+      {corpo({ children, variante, seta })}
     </button>
   );
 }

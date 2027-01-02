@@ -51,6 +51,26 @@ describe("catálogo — estrutura", () => {
     expect(totalKits).toBe(todosKits.length);
     expect(kitDestaque).toBe(colecaoAtual?.kits[0]);
   });
+
+  it("preço 'a partir de' é número positivo ou null quando cadastrado", () => {
+    for (const kit of todosKits) {
+      if (kit.precoAPartirDe === undefined) continue;
+      expect(
+        kit.precoAPartirDe === null ||
+          (typeof kit.precoAPartirDe === "number" && kit.precoAPartirDe > 0),
+        `preço inválido em ${kit.slug}`,
+      ).toBe(true);
+    }
+  });
+
+  it("destaque existe exatamente nos três kits combinados", () => {
+    const destaques = todosKits.filter((k) => k.destaque).map((k) => k.slug);
+    expect(destaques).toEqual([
+      "estratos-do-tempo",
+      "abismo-primordial",
+      "draconis-anatomia-do-mito",
+    ]);
+  });
 });
 
 describe("catálogo — campos que a UI condiciona", () => {

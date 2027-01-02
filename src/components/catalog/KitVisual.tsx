@@ -11,6 +11,8 @@ interface KitVisualProps {
   /** Imagem acima da dobra → priorizar LCP. */
   prioridade?: boolean;
   sizes?: string;
+  /** Classe de proporção do quadro fotográfico (o cartão usa 1/1.08). */
+  aspecto?: string;
 }
 
 /**
@@ -23,6 +25,7 @@ export function KitVisual({
   className,
   prioridade,
   sizes = "(min-width: 1280px) 22vw, (min-width: 640px) 45vw, 92vw",
+  aspecto = "aspect-[4/5]",
 }: KitVisualProps) {
   const imagem = kit.imagens?.[0];
 
@@ -30,7 +33,8 @@ export function KitVisual({
     return (
       <div
         className={cn(
-          "relative aspect-[4/5] overflow-hidden border border-pedra/45 bg-osso",
+          "relative overflow-hidden border border-pedra/45 bg-osso",
+          aspecto,
           className,
         )}
       >
@@ -46,7 +50,6 @@ export function KitVisual({
 
   return (
     <Prancha
-      colecao={kit.colecao}
       codigo={kit.codigo}
       motivo={kit.motivo ?? "amonita"}
       legenda={kit.legenda}

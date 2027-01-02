@@ -2,7 +2,6 @@
 
 import { useSyncExternalStore } from "react";
 import { coresInstitucionais } from "@/data/formulario";
-import { siteConfig } from "@/config/site.config";
 import { cn } from "@/lib/utils";
 
 /** true somente no cliente — evita divergência de hidratação e cálculos no prerender. */
@@ -16,25 +15,27 @@ function useMontado(): boolean {
 
 export interface EstadoFicha {
   nome: string;
+  /** Seleção única ("Outro" abre o campo livre). */
   tema: string;
-  tipo: string;
+  temaOutro: string;
+  /** Múltipla escolha. */
   itens: string[];
   quantidade: string;
-  cores: string[];
-  coresTexto: string;
-  orcamento: string;
+  /** Cor institucional (seleção única, opcional). */
+  cor: string;
+  /** Campo livre "Ou descreva" (opcional). */
+  estilo: string;
 }
 
 interface FichaResumoProps {
   estado: EstadoFicha;
-  prontaEnvio: boolean;
 }
 
 /**
  * Ficha de catalogação — resumo dinâmico da solicitação,
  * com visual de etiqueta de acervo (mono + campos datilografados).
  */
-export function FichaResumo({ estado, prontaEnvio }: FichaResumoProps) {
+export function FichaResumo({ estado }: FichaResumoProps) {
   // Data do registro preenchida apenas no cliente (evita divergência de hidratação).
   const montado = useMontado();
   const data = montado
@@ -45,141 +46,97 @@ export function FichaResumo({ estado, prontaEnvio }: FichaResumoProps) {
       })
     : "";
 
-  const coresConhecidas = estado.cores
-    .map((nome) => coresInstitucionais.find((c) => c.nome === nome))
-    .filter((c): c is (typeof coresInstitucionais)[number] => Boolean(c));
+  const qtdValida = /^\d+$/.test(estado.quantidade) && Number(estado.quantidade) > 0;
+  const temaFicha =
+    estado.tema === "Outro" && estado.temaOutro.trim()
+      ? `Outro: ${estado.temaOutro.trim()}`
+      : estado.tema;
+  const corEscolhida = coresInstitucionais.find((c) => c.nome === estado.cor);
 
   const linhas: Array<{ rotulo: string; valor: string; preenchido: boolean }> = [
-    {
-      rotulo: "Nome",
-      valor: estado.nome || "—",
-      preenchido: Boolean(estado.nome.trim()),
-    },
-    {
-      rotulo: "Tema",
-      valor: estado.tema || "—",
-      preenchido: Boolean(estado.tema),
-    },
-    {
-      rotulo: "Tipo",
-      valor: estado.tipo || "A definir",
-      preenchido: Boolean(estado.tipo),
-    },
+    { rotulo: "Nome", valor: estado.nome.trim(), preenchido: Boolean(estado.nome.trim()) },
+    { rotulo: "Tema", valor: temaFicha, preenchido: Boolean(temaFicha) },
     {
       rotulo: "Itens",
-      valor: estado.itens.length ? estado.itens.join(", ") : "—",
+      valor: estado.itens.join(", "),
       preenchido: estado.itens.length > 0,
     },
     {
       rotulo: "Quantidade",
-      valor:
-        estado.quantidade && estado.quantidade !== "0"
-          ? `${estado.quantidade} kit${Number(estado.quantidade) > 1 ? "s" : ""}`
-          : "—",
-      preenchido: Number(estado.quantidade) > 0,
+      valor: qtdValida
+        ? `${Number(estado.quantidade)} kit${Number(estado.quantidade) > 1 ? "s" : ""}`
+        : "",
+      preenchido: qtdValida,
     },
+    {
+      rotulo: "Cores / estilo",
+      valor: [estado.cor, estado.estilo.trim()].filter(Boolean).join(", "),
+      preenchido: Boolean(estado.cor || estado.estilo.trim()),
+    },
+    { rotulo: "Orçamento", valor: "A combinar", preenchido: true },
   ];
 
   return (
     <aside
-      aria-label="Resumo da solicitação"
+      aria-label="Ficha de solicitação"
       aria-live="polite"
-      className="relative border border-pedra/50 bg-osso/70 p-5 sm:p-6"
+      className="border border-pedra/60 bg-osso p-1.5"
     >
-      {/* Moldura interna fina, estilo etiqueta de museu */}
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-[6px] border border-pedra/30"
-      />
-
-      <div className="relative">
+      <div className="border border-pedra/40 p-4 sm:p-5">
         <div className="flex items-start justify-between gap-4">
           <div>
             <p className="catalogo text-pedra">Ficha de solicitação</p>
-            <h3 className="mt-1 font-display text-[26px] leading-none text-ancestral">
+            <h2 className="mt-1 font-display text-[26px] leading-none text-ancestral">
               Monte seu arquivo
-            </h3>
+            </h2>
           </div>
-          <div className="catalogo shrink-0 border border-pedra/50 px-2 py-1 text-center text-pedra">
-            REG.
-            <span className="block text-[11px] text-mineral/70">{data || "—"}</span>
+          <div className="catalogo shrink-0 self-start border border-pedra/50 px-2 py-1 text-center text-pedra">
+            Reg.
+            <span className="block text-[13px] text-mineral/85">{data || "—"}</span>
           </div>
         </div>
 
-        <dl className="mt-5 space-y-3">
+        <dl className="mt-5">
           {linhas.map((linha) => (
-            <div key={linha.rotulo}>
+            <div key={linha.rotulo} className="mb-3">
               <dt className="catalogo text-pedra">{linha.rotulo}</dt>
-              <dd
-                className={cn(
-                  "mt-0.5 border-b border-dashed border-pedra/50 pb-1.5 text-[14px]",
-                  linha.preenchido ? "text-mineral" : "text-mineral/35",
-                )}
-              >
-                {linha.valor}
-              </dd>
+              {linha.rotulo === "Cores / estilo" && linha.preenchido && corEscolhida ? (
+                <dd className="mt-0.5 flex flex-wrap items-center gap-x-2.5 gap-y-1 border-b border-dashed border-pedra/50 pb-1.5 text-[16px] text-mineral [overflow-wrap:anywhere]">
+                  <span className="inline-flex items-center gap-1.5">
+                    <span
+                      aria-hidden="true"
+                      className="size-4 rounded-full border border-mineral/25"
+                      style={{ backgroundColor: corEscolhida.hex }}
+                    />
+                    {corEscolhida.nome}
+                  </span>
+                  {estado.estilo.trim() && <span>{estado.estilo.trim()}</span>}
+                </dd>
+              ) : (
+                <dd
+                  className={cn(
+                    "mt-0.5 border-b border-dashed border-pedra/50 pb-1.5 text-[16px] [overflow-wrap:anywhere]",
+                    linha.preenchido ? "text-mineral" : "text-mineral/80",
+                  )}
+                >
+                  {linha.valor || "—"}
+                </dd>
+              )}
             </div>
           ))}
-
-          {/* Paleta escolhida — swatches */}
-          <div>
-            <dt className="catalogo text-pedra">Cores / estilo</dt>
-            <dd className="mt-2 flex flex-wrap items-center gap-2 border-b border-dashed border-pedra/50 pb-2">
-              {coresConhecidas.length === 0 && !estado.coresTexto.trim() ? (
-                <span className="text-[14px] text-mineral/35">—</span>
-              ) : (
-                <>
-                  {coresConhecidas.map((c) => (
-                    <span
-                      key={c.nome}
-                      title={c.nome}
-                      className="inline-flex items-center gap-1.5"
-                    >
-                      <span
-                        aria-hidden="true"
-                        className="size-4 rounded-full border border-mineral/25"
-                        style={{ backgroundColor: c.hex }}
-                      />
-                      <span className="text-[12px] text-mineral/70">{c.nome}</span>
-                    </span>
-                  ))}
-                  {estado.coresTexto.trim() && (
-                    <span className="text-[13px] italic text-mineral/70">
-                      “{estado.coresTexto.trim()}”
-                    </span>
-                  )}
-                </>
-              )}
-            </dd>
-          </div>
-
-          <div>
-            <dt className="catalogo text-pedra">Orçamento</dt>
-            <dd className="mt-0.5 border-b border-dashed border-pedra/50 pb-1.5 text-[14px] text-mineral">
-              {estado.orcamento ||
-                (siteConfig.faixasDeOrcamento.length === 0
-                  ? "A combinar"
-                  : "—")}
-            </dd>
-          </div>
         </dl>
 
-        {/* Carimbo de prontidão — microinteração de catalogação */}
+        {/* Nota + carimbo — microinteração de catalogação */}
         <div className="mt-5 flex items-center justify-between gap-4">
-          <p className="max-w-[240px] text-[12px] leading-relaxed text-mineral/55">
+          <p className="max-w-[240px] text-[14px] leading-[1.6] text-mineral/85">
             Nada é enviado automaticamente — o WhatsApp abre com a ficha do
             formulário já escrita na conversa, sem checkout nem pagamento.
           </p>
           <span
             aria-hidden="true"
-            className={cn(
-              "grid size-[86px] shrink-0 -rotate-12 place-items-center rounded-full border-2 text-center font-mono text-[9px] font-semibold uppercase leading-tight tracking-[0.14em] transition-all duration-300",
-              prontaEnvio
-                ? "border-fossil/70 text-fossil"
-                : "border-pedra/40 text-pedra/60",
-            )}
+            className="hidden size-[86px] shrink-0 -rotate-12 place-items-center rounded-full border-2 border-pedra/40 text-center font-mono text-[9px] font-semibold uppercase leading-tight tracking-[0.14em] text-pedra/60 min-[820px]:grid"
           >
-            {prontaEnvio ? "Ficha pronta" : "Em catalogação"}
+            Em catalogação
           </span>
         </div>
       </div>

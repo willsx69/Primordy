@@ -38,6 +38,9 @@ export const siteConfig = {
     url: "https://www.instagram.com/primordycolectyon/",
   },
 
+  /** E-mail de atendimento — exibido no rodapé com link mailto. */
+  email: "primordycollectyon@gmail.com",
+
   /**
    * Faixas de orçamento exibidas no formulário "Monte seu arquivo".
    * Configuráveis pela marca — enquanto estiver vazio, o campo é ocultado
@@ -77,11 +80,11 @@ export const siteConfig = {
   }>,
 
   navegacao: [
-    { rotulo: "Início", href: "#inicio" },
-    { rotulo: "Coleções", href: "#colecoes" },
-    { rotulo: "Monte seu kit", href: "#monte-seu-kit" },
-    { rotulo: "Dúvidas", href: "#faq" },
-    { rotulo: "Sobre a PRIMORDY", href: "#sobre" },
+    { rotulo: "Início", href: "/" },
+    { rotulo: "Catálogo", href: "/catalogo" },
+    { rotulo: "Monte seu kit", href: "/monte-seu-kit" },
+    { rotulo: "Dúvidas", href: "/#faq" },
+    { rotulo: "Sobre", href: "/#sobre" },
   ],
 } as const;
 

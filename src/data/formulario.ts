@@ -12,19 +12,12 @@ export interface OpcaoTema {
 }
 
 export const temas: OpcaoTema[] = [
-  { rotulo: "Fósseis", valor: "Fósseis" },
-  { rotulo: "Paleontologia", valor: "Paleontologia" },
+  { rotulo: "Fósseis e paleontologia", valor: "Fósseis e paleontologia" },
   { rotulo: "Mitologia", valor: "Mitologia" },
   { rotulo: "Folclore", valor: "Folclore" },
   { rotulo: "Civilizações antigas", valor: "Civilizações antigas" },
   { rotulo: "Fantasia", valor: "Fantasia" },
   { rotulo: "Outro", valor: "Outro" },
-];
-
-export const tiposProduto: string[] = [
-  "Papelaria",
-  "Colecionável",
-  "Kit misto",
 ];
 
 export const itensDesejados: string[] = [
@@ -45,14 +38,15 @@ export interface OpcaoCor {
 }
 
 export const coresInstitucionais: OpcaoCor[] = [
-  { nome: "Pergaminho", hex: "#F2E8D0", claro: true },
-  { nome: "Osso", hex: "#E6DDC9", claro: true },
-  { nome: "Preto Mineral", hex: "#211C18", claro: false },
-  { nome: "Marrom Ancestral", hex: "#5C3D2A", claro: false },
-  { nome: "Verde Fóssil", hex: "#4A5A3C", claro: false },
-  { nome: "Terracota", hex: "#A94F2F", claro: false },
-  { nome: "Âmbar", hex: "#C8861A", claro: false },
-  { nome: "Pedra", hex: "#8C8576", claro: false },
+  // Valores originais da paleta física da marca (git: pré-ajuste de contraste).
+  { nome: "Pergaminho", hex: "#f2e8d0", claro: true },
+  { nome: "Osso", hex: "#e6ddc9", claro: true },
+  { nome: "Preto Mineral", hex: "#211c18", claro: false },
+  { nome: "Marrom Ancestral", hex: "#5c3d2a", claro: false },
+  { nome: "Verde Fóssil", hex: "#4a5a3c", claro: false },
+  { nome: "Terracota", hex: "#a94f2f", claro: false },
+  { nome: "Âmbar", hex: "#c8861a", claro: false },
+  { nome: "Pedra", hex: "#8c8576", claro: false },
 ];
 
 /** Motivos usados como pranchas ilustrativas quando não há fotografia. */

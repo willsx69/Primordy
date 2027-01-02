@@ -28,14 +28,14 @@ export default function AppleIcon() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          backgroundColor: "#9a4526",
+          backgroundColor: "#8a3819",
         }}
       >
         <div
           style={{
             display: "flex",
             fontSize: 118,
-            color: "#f2e8d0",
+            color: "#faf4e6",
             fontFamily: font ? "Cormorant" : undefined,
             fontWeight: 600,
             lineHeight: 1,

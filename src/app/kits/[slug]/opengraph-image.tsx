@@ -2,7 +2,7 @@ import { ImageResponse } from "next/og";
 import { join } from "node:path";
 import { readFile } from "node:fs/promises";
 import { rotuloStatus } from "@/types/catalog";
-import { kitPorSlug, colecaoDoKit, todosKits } from "@/data/catalog";
+import { kitPorSlug, todosKits } from "@/data/catalog";
 import { siteConfig } from "@/config/site.config";
 
 /**
@@ -30,7 +30,6 @@ export default async function Imagem({ params }: { params: Promise<{ slug: strin
   const kit = kitPorSlug(slug);
   if (!kit) return new ImageResponse(<div />, { ...size });
 
-  const colecao = colecaoDoKit(slug);
   const arquivo = (kit.imagens?.[0]?.src ?? "/img/Kit_01_Estratos_do_Tempo.webp")
     .replace("/img/", "/img/og/")
     .replace(/\.webp$/, ".jpg");
@@ -45,7 +44,7 @@ export default async function Imagem({ params }: { params: Promise<{ slug: strin
           width: "100%",
           height: "100%",
           display: "flex",
-          backgroundColor: "#f2e8d0",
+          backgroundColor: "#faf4e6",
           padding: "26px",
         }}
       >
@@ -54,7 +53,7 @@ export default async function Imagem({ params }: { params: Promise<{ slug: strin
             display: "flex",
             width: "100%",
             height: "100%",
-            border: "2px solid #6b6558",
+            border: "2px solid #544e42",
             padding: "12px",
           }}
         >
@@ -70,8 +69,8 @@ export default async function Imagem({ params }: { params: Promise<{ slug: strin
             }}
           >
             <div style={{ display: "flex", flexDirection: "column", flex: 1 }}>
-              <div style={{ display: "flex", fontSize: 19, letterSpacing: "0.3em", color: "#6b6558" }}>
-                {`${colecao?.codigo ?? "COL. 01"} · FICHA ${kit.codigo}`}
+              <div style={{ display: "flex", fontSize: 19, letterSpacing: "0.3em", color: "#544e42" }}>
+                {`FICHA ${kit.codigo}`}
               </div>
               <div
                 style={{
@@ -79,26 +78,26 @@ export default async function Imagem({ params }: { params: Promise<{ slug: strin
                   marginTop: 24,
                   fontSize: 66,
                   lineHeight: 1.05,
-                  color: "#211c18",
+                  color: "#1a1512",
                   fontFamily: serif,
                   fontWeight: 600,
                 }}
               >
                 {kit.nome}
               </div>
-              <div style={{ display: "flex", marginTop: 26, fontSize: 24, color: "#5c3d2a", fontFamily: serif, fontStyle: "italic" }}>
+              <div style={{ display: "flex", marginTop: 26, fontSize: 24, color: "#43291a", fontFamily: serif, fontStyle: "italic" }}>
                 {rotuloStatus(kit)} · Pedido pelo WhatsApp
               </div>
-              <div style={{ display: "flex", marginTop: 30, fontSize: 21, letterSpacing: "0.2em", color: "#9a4526" }}>
+              <div style={{ display: "flex", marginTop: 30, fontSize: 21, letterSpacing: "0.2em", color: "#8a3819" }}>
                 {siteConfig.marca.nome}
               </div>
             </div>
             <div
               style={{
                 display: "flex",
-                border: "1px solid #6b6558",
+                border: "1px solid #544e42",
                 padding: 10,
-                backgroundColor: "#e6ddc9",
+                backgroundColor: "#ece1c8",
               }}
             >
               <img src={src} width={315} height={394} alt={`Arte do kit ${kit.nome}`} style={{ display: "flex", objectFit: "cover" }} />

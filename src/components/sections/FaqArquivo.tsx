@@ -1,6 +1,7 @@
 "use client";
 
 import { Container } from "@/components/ui/Container";
+import { Botao } from "@/components/ui/Botao";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import {
@@ -20,15 +21,15 @@ import { montarLinkWhatsApp, mensagemContatoGeral } from "@/lib/whatsapp";
 const perguntas: Array<{ q: string; a: string }> = [
   {
     q: "Como encomendo um kit?",
-    a: "O site é uma vitrine do arquivo. Disponibilidade, composição e valores são apresentados no atendimento pelo WhatsApp — os botões “Consultar disponibilidade” e “Solicitar pelo WhatsApp” já abrem a conversa com a mensagem pronta, identificando a ficha do kit.",
+    a: "O catálogo traz os kits e os serviços com preços. A disponibilidade e a composição final de cada peça são confirmadas no atendimento pelo WhatsApp — os botões “Pedir no WhatsApp” e “Solicitar pelo WhatsApp” já abrem a conversa com a mensagem pronta, identificando o kit.",
   },
   {
     q: "O que significa “Sob consulta”?",
-    a: "A PRIMORDY cataloga e produz em pequenos lotes. Por isso, nenhuma peça é exibida como disponível sem a confirmação da marca: o status real de cada ficha é aferido no atendimento, sempre pelo WhatsApp.",
+    a: "A PRIMORDY cataloga e produz em pequenos lotes. Por isso, nenhuma peça é exibida como disponível sem a confirmação da marca: a disponibilidade de cada ficha é aferida no atendimento, sempre pelo WhatsApp — os preços cadastrados já aparecem no catálogo.",
   },
   {
     q: "Posso pedir um kit personalizado?",
-    a: "Sim — é o que propõe a seção “Monte seu arquivo”. A ficha preenchida ali vira uma mensagem completa para o atendimento, sem checkout, sem pagamento e sem preços automáticos no site.",
+    a: "Sim — é o que propõe a seção “Monte seu arquivo”. A ficha preenchida ali vira uma mensagem completa para o atendimento, sem checkout e sem pagamento no site.",
   },
   {
     q: "Vocês entregam no meu endereço?",
@@ -44,10 +45,10 @@ export function FaqArquivo() {
   const whats = montarLinkWhatsApp(mensagemContatoGeral());
 
   return (
-    <section id="faq" aria-label="Dúvidas sobre o arquivo" className="mt-16 scroll-mt-24 lg:mt-32">
+    <section id="faq" aria-label="Dúvidas sobre o arquivo" className="mt-16 scroll-mt-24 bg-pergaminho lg:mt-32">
       <Container tamanho="ampla">
         <SectionHeading
-          numero="III"
+          numero="II"
           rotulo="Dúvidas do arquivo"
           titulo={
             <>
@@ -80,12 +81,12 @@ export function FaqArquivo() {
                       >
                         {String(i + 1).padStart(2, "0")}
                       </span>
-                      <span className="font-display text-[21px] leading-snug font-medium text-ancestral sm:text-[23px]">
+                      <span className="font-display text-[21px] leading-snug font-semibold text-ancestral sm:text-[23px]">
                         {item.q}
                       </span>
                     </span>
                   </AccordionTrigger>
-                  <AccordionContent className="pb-6 pl-0 text-[15px] leading-relaxed text-mineral/75 sm:pl-12">
+                  <AccordionContent className="pb-6 pl-0 text-[16px] leading-[1.6] text-mineral/85 sm:pl-12">
                     {item.a}
                   </AccordionContent>
                 </AccordionItem>
@@ -104,19 +105,20 @@ export function FaqArquivo() {
               <h3 className="relative mt-2 font-display text-[26px] leading-tight text-ancestral">
                 Ficou outra dúvida?
               </h3>
-              <p className="relative mt-3 text-sm leading-relaxed text-mineral/70">
+              <p className="relative mt-3 text-[17px] leading-[1.6] text-mineral/85">
                 O atendimento é feito peça a peça, como num balcão de museu.
                 Escreva para a PRIMORDY e converse sobre o kit que procura.
               </p>
-              <a
+              <Botao
                 href={whats}
                 target="_blank"
                 rel="noopener noreferrer"
                 data-whats-cta="faq"
-                className="relative mt-6 inline-flex min-h-[44px] w-full items-center justify-center rounded-[3px] bg-fossil px-5 text-[11.5px] font-semibold uppercase tracking-[0.14em] text-osso transition-colors hover:bg-[#3c4a30] focus-visible:outline-2 focus-visible:outline-offset-2 sm:w-auto"
+                variante="whatsapp"
+                className="relative mt-6 w-full sm:w-auto"
               >
                 Perguntar no WhatsApp
-              </a>
+              </Botao>
             </div>
           </Reveal>
         </div>

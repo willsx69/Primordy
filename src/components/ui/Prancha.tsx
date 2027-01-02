@@ -288,8 +288,6 @@ export function Motivo({
    ============================================================ */
 
 interface PranchaProps {
-  /** Rótulo da coleção, ex.: "COL. 01". */
-  colecao: string;
   /** Código do kit, ex.: "001". */
   codigo: string;
   motivo: MotivoPrancha;
@@ -303,7 +301,6 @@ interface PranchaProps {
 }
 
 export function Prancha({
-  colecao,
   codigo,
   motivo,
   legenda,
@@ -314,7 +311,7 @@ export function Prancha({
   return (
     <figure
       role="img"
-      aria-label={`Prancha ilustrativa do kit ${nome ?? codigo} — ${legenda ?? colecao}`}
+      aria-label={`Prancha ilustrativa do kit ${nome ?? codigo} — ${legenda ?? "arquivo visual"}`}
       className={cn(
         "relative flex flex-col overflow-hidden border border-pedra/45 bg-pergaminho px-4 pt-3.5 pb-3",
         proporcao === "4-5" ? "aspect-[4/5]" : "aspect-square",
@@ -325,14 +322,13 @@ export function Prancha({
         aria-hidden="true"
         className="pointer-events-none absolute inset-[7px] border border-pedra/30"
       />
-      <div className="catalogo relative z-10 flex items-center justify-between text-pedra">
-        <span>{colecao}</span>
+      <div className="catalogo relative z-10 flex flex-wrap items-center justify-between gap-x-3 gap-y-0.5 text-pedra">
         <span>{`PRAN. ${codigo}`}</span>
       </div>
       <div className="relative z-10 flex flex-1 items-center justify-center py-2">
         <Motivo motivo={motivo} className="h-auto w-[62%] max-h-full text-ancestral/75" />
       </div>
-      <figcaption className="catalogo relative z-10 text-center text-[10px] tracking-[0.24em] text-pedra normal-case">
+      <figcaption className="catalogo relative z-10 text-center text-pedra normal-case">
         {legenda ?? "Arquivo visual"}
       </figcaption>
     </figure>

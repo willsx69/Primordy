@@ -6,6 +6,8 @@ interface LogoProps {
   className?: string;
   /** Tamanho compacto (header). */
   compacto?: boolean;
+  /** Versão para fundos escuros — glifo dourado, tipo pergaminho. */
+  escura?: boolean;
 }
 
 /**
@@ -14,7 +16,7 @@ interface LogoProps {
  * oficial, substitua este bloco por um <Image> apontando para /logo.svg
  * mantendo `sizes`/proporção originais.
  */
-export function Logo({ className, compacto = true }: LogoProps) {
+export function Logo({ className, compacto = true, escura = false }: LogoProps) {
   return (
     <span
       className={cn(
@@ -23,12 +25,17 @@ export function Logo({ className, compacto = true }: LogoProps) {
       )}
     >
       <GlifoPrimordy
-        className={cn("shrink-0 text-terracota", compacto ? "size-[22px]" : "size-7")}
+        className={cn(
+          "shrink-0",
+          escura ? "text-dourado" : "text-terracota",
+          compacto ? "size-[22px]" : "size-7",
+        )}
       />
       <span className="flex flex-col">
         <span
           className={cn(
-            "font-display font-semibold text-mineral",
+            "font-display font-semibold",
+            escura ? "text-pergaminho" : "text-mineral",
             compacto ? "text-[17px] tracking-[0.34em]" : "text-2xl tracking-[0.34em]",
           )}
         >
@@ -36,8 +43,8 @@ export function Logo({ className, compacto = true }: LogoProps) {
         </span>
         <span
           className={cn(
-            "catalogo mt-[3px] text-mineral/50",
-            compacto ? "text-[7.5px] tracking-[0.28em]" : "text-[9px] tracking-[0.28em]",
+            "catalogo mt-[3px] text-[11px] tracking-[0.12em]",
+            escura ? "text-pergaminho/85" : "text-mineral/80",
           )}
         >
           {siteConfig.marca.assinatura}

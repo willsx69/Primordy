@@ -27,7 +27,7 @@ export function ProvaSocial() {
     >
       <Container tamanho="ampla">
         <SectionHeading
-          numero="IV"
+          numero="III"
           rotulo="Do ateliê para o seu arquivo"
           titulo={
             <>
@@ -44,7 +44,7 @@ export function ProvaSocial() {
                 <h3 className="font-display text-2xl text-ancestral">
                   Quem produz
                 </h3>
-                <p className="mt-1 flex items-center gap-2 text-[14px] text-mineral/70">
+                <p className="mt-1 flex items-center gap-2 text-[14px] text-mineral/85">
                   <MapPin className="size-4 text-terracota" aria-hidden="true" />
                   {comercial.cidadeOrigem}
                 </p>
@@ -57,7 +57,7 @@ export function ProvaSocial() {
                   href={instagram.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-auto inline-flex min-h-[44px] items-center gap-2 pt-6 text-[13px] font-medium text-ancestral transition-colors hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-2"
+                  className="mt-auto inline-flex min-h-[44px] items-center gap-2 pt-6 text-[14px] font-medium text-ancestral transition-colors hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-2"
                 >
                   <InstagramIcon className="size-4 text-terracota" />
                   {`Bastidores no Instagram · @${instagram.usuario}`}

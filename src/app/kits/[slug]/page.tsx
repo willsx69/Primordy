@@ -2,18 +2,19 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, MessageSquareQuote, PenLine } from "lucide-react";
+import { ArrowLeft, MessageSquareQuote } from "lucide-react";
+import { Botao } from "@/components/ui/Botao";
 import { Container } from "@/components/ui/Container";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { FloatingWhatsApp } from "@/components/layout/FloatingWhatsApp";
 import { StatusBadge } from "@/components/ui/StatusBadge";
 import { RastreamentoView } from "@/components/kitbuilder/RastreamentoView";
-import { WhatsAppIcon } from "@/components/ui/icons";
 import { BLUR_DATA_URL } from "@/data/imagens-blur";
 import { colecaoDoKit, kitPorSlug, todosKits } from "@/data/catalog";
 import { siteConfig } from "@/config/site.config";
 import { montarLinkWhatsApp, mensagemSolicitarKit } from "@/lib/whatsapp";
+import { formatarPreco } from "@/lib/precio";
 import { social } from "@/lib/social";
 import { abs } from "@/lib/url";
 
@@ -34,7 +35,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const colecao = colecaoDoKit(slug);
   const descricao =
     kit.descricao ??
-    `${kit.nome} — kit de papelaria autoral da ${colecao?.titulo ?? siteConfig.marca.nome}. Disponibilidade pelo WhatsApp.`;
+    `${kit.nome} — kit de papelaria autoral da ${colecao?.titulo ?? siteConfig.marca.nome}. ${
+      kit.precoAPartirDe != null
+        ? `A partir de ${formatarPreco(kit.precoAPartirDe)}.`
+        : "Sob consulta."
+    } Pedidos pelo WhatsApp.`;
 
   return {
     title: `Kit ${kit.codigo} — ${kit.nome}`,
@@ -65,8 +70,8 @@ function FichaItem({ rotulo, valor }: { rotulo: string; valor?: string }) {
       <dd
         className={
           valor
-            ? "mt-1 text-[15px] text-mineral/85"
-            : "mt-1 text-[15px] italic text-pedra"
+            ? "mt-1 text-[16px] text-mineral/90"
+            : "mt-1 text-[16px] italic text-pedra"
         }
       >
         {valor || "A confirmar no atendimento"}
@@ -115,7 +120,7 @@ export default async function PaginaKit({ params }: Props) {
         "@type": "ListItem",
         position: 2,
         name: colecao.titulo,
-        item: abs("/#colecoes"),
+        item: abs("/catalogo"),
       },
       {
         "@type": "ListItem",
@@ -138,7 +143,7 @@ export default async function PaginaKit({ params }: Props) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <Header />
-      <main id="conteudo" className="flex-1 pt-28 lg:pt-32">
+      <main id="conteudo" className="flex-1 pb-20 pt-28 lg:pb-24 lg:pt-32">
         <Container tamanho="ampla">
           {/* Trilha de arquivo */}
           <nav aria-label="Trilha de navegação" className="catalogo text-pedra">
@@ -147,7 +152,7 @@ export default async function PaginaKit({ params }: Props) {
               className="inline-flex min-h-[44px] items-center gap-2 transition-colors hover:text-terracota"
             >
               <ArrowLeft className="size-3.5" aria-hidden="true" />
-              {`${colecao.codigo} · ${colecao.titulo}`}
+              {colecao.titulo}
             </Link>
           </nav>
 
@@ -173,19 +178,29 @@ export default async function PaginaKit({ params }: Props) {
                 )}
               </div>
               <p className="catalogo mt-3 text-center text-pedra">
-                {`Ficha ${kit.codigo} · ${kit.colecao}`}
+                {`Ficha ${kit.codigo}`}
               </p>
             </div>
 
             {/* Dossiê */}
             <article>
-              <span className="eyebrow">{colecao.titulo}</span>
-              <h1 className="mt-3 font-display text-[40px] leading-[1.03] font-medium text-ancestral sm:text-[52px]">
+              <h1 className="mt-3 font-display text-[40px] leading-[1.03] font-semibold text-ancestral sm:text-[52px]">
                 {kit.nome}
               </h1>
 
               <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2">
                 <StatusBadge kit={kit} />
+                {kit.precoAPartirDe !== null &&
+                  kit.precoAPartirDe !== undefined && (
+                    <p>
+                      <span className="mr-1.5 text-[15px] text-pedra">
+                        A partir de
+                      </span>
+                      <span className="text-[23px] font-semibold text-terracota">
+                        {formatarPreco(kit.precoAPartirDe)}
+                      </span>
+                    </p>
+                  )}
                 {kit.temas && kit.temas.length > 0 && (
                   <p className="catalogo text-pedra">
                     {`Temas: ${kit.temas.join(" · ")}`}
@@ -200,7 +215,7 @@ export default async function PaginaKit({ params }: Props) {
               )}
 
               {kit.descricao && (
-                <p className="mt-5 text-[16px] leading-relaxed text-mineral/80">
+                <p className="mt-5 text-[16px] leading-[1.6] text-mineral/85">
                   {kit.descricao}
                 </p>
               )}
@@ -216,14 +231,14 @@ export default async function PaginaKit({ params }: Props) {
                           aria-hidden="true"
                           className="mt-[9px] inline-block size-1.5 shrink-0 rotate-45 border border-pedra"
                         />
-                        <span className="text-[15px] text-mineral/80">
+                        <span className="text-[16px] text-mineral/90">
                           {item}
                         </span>
                       </li>
                     ))}
                   </ul>
                 ) : (
-                  <p className="mt-2 text-[15px] italic text-pedra">
+                  <p className="mt-2 text-[16px] italic leading-[1.6] text-pedra">
                     Composição detalhada no atendimento — peça a peça, como no
                     balcão do arquivo.
                   </p>
@@ -236,8 +251,16 @@ export default async function PaginaKit({ params }: Props) {
                   Ficha de atendimento
                 </h2>
                 <dl className="mt-3 flex flex-wrap gap-x-10 gap-y-4 border-t border-pedra/40 pt-5">
-                  <FichaItem rotulo="Disponibilidade" valor={kit.preco ? undefined : "Sob consulta — valores no atendimento"} />
-                  <FichaItem rotulo="Investimento" valor={kit.preco} />
+                  <FichaItem rotulo="Disponibilidade" valor="Sob consulta — confirmada no atendimento" />
+                  <FichaItem
+                    rotulo="Investimento"
+                    valor={
+                      kit.precoAPartirDe !== null &&
+                      kit.precoAPartirDe !== undefined
+                        ? `A partir de ${formatarPreco(kit.precoAPartirDe)}`
+                        : "Sob consulta"
+                    }
+                  />
                   <FichaItem
                     rotulo="Prazo de produção"
                     valor={siteConfig.comercial.prazoProducao}
@@ -259,26 +282,27 @@ export default async function PaginaKit({ params }: Props) {
 
               {/* Ações */}
               <div className="mt-10 flex flex-col gap-3 sm:flex-row">
-                <a
+                <Botao
                   href={whats}
                   target="_blank"
                   rel="noopener noreferrer"
                   data-whats-cta="kit-page"
-                  className="inline-flex min-h-[52px] items-center justify-center gap-2.5 rounded-[3px] bg-fossil px-7 text-[12.5px] font-semibold uppercase tracking-[0.14em] text-osso transition-colors duration-200 hover:bg-[#3c4a30] active:translate-y-px focus-visible:outline-2 focus-visible:outline-offset-2"
+                  variante="whatsapp"
+                  className="w-fit max-w-full"
                 >
-                  <WhatsAppIcon className="size-5" />
                   Solicitar pelo WhatsApp
-                </a>
-                <Link
-                  href={`/?personalizar=${kit.slug}#monte-seu-kit`}
-                  className="inline-flex min-h-[52px] items-center justify-center gap-2.5 rounded-[3px] border border-ancestral/50 px-7 text-[12.5px] font-semibold uppercase tracking-[0.14em] text-ancestral transition-colors duration-200 hover:border-terracota hover:text-terracota focus-visible:outline-2 focus-visible:outline-offset-2"
+                </Botao>
+                <Botao
+                  href={`/monte-seu-kit?personalizar=${kit.slug}`}
+                  variante="secundario"
+                  seta
+                  className="w-fit max-w-full"
                 >
-                  <PenLine className="size-4.5" aria-hidden="true" />
                   Personalizar a partir deste kit
-                </Link>
+                </Botao>
               </div>
 
-              <p className="mt-6 flex items-start gap-2 text-[13.5px] leading-relaxed text-mineral/60">
+              <p className="mt-6 flex items-start gap-2 text-[14px] leading-[1.6] text-mineral/85">
                 <MessageSquareQuote
                   className="mt-0.5 size-4 shrink-0 text-pedra"
                   aria-hidden="true"

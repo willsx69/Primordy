@@ -38,12 +38,15 @@ export default function NaoEncontrado() {
         className="absolute inset-0 bg-gradient-to-b from-pergaminho/20 via-transparent to-pergaminho/40"
       />
 
-      <Container className="relative flex flex-col items-center text-center">
+      <Container
+        tamanho="ampla"
+        className="relative flex flex-col items-center text-center"
+      >
         <Logo compacto={false} />
 
         <p
           aria-hidden="true"
-          className="mt-8 font-display text-[104px] leading-[0.9] font-medium tracking-[0.02em] text-ancestral sm:text-[152px]"
+          className="mt-8 font-display text-[104px] leading-[0.9] font-semibold tracking-[0.02em] text-ancestral sm:text-[152px]"
         >
           404
         </p>
@@ -62,18 +65,18 @@ export default function NaoEncontrado() {
         </p>
 
         <div className="mt-10 flex w-full flex-col items-center justify-center gap-3 sm:w-auto sm:flex-row">
-          <Botao href="/" variante="primario" tamanho="lg">
+          <Botao href="/" variante="primario" seta>
             <Home className="size-4" />
             Voltar ao início
           </Botao>
           <Botao
-            href="/#colecoes"
-            variante="contorno"
-            tamanho="lg"
-            className="border-ancestral/50 bg-pergaminho/55 backdrop-blur-[1px]"
+            href="/catalogo"
+            variante="secundario"
+            seta
+            className="bg-pergaminho/55 backdrop-blur-[1px]"
           >
             <Layers className="size-4" />
-            Explorar coleções
+            Ver catálogo
           </Botao>
         </div>
 

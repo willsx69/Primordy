@@ -11,7 +11,7 @@ const estilos = {
   disponivel: { ponto: "bg-fossil", texto: "text-fossil" },
   sob_consulta: { ponto: "bg-ambar", texto: "text-ancestral" },
   esgotado: { ponto: "bg-terracota", texto: "text-terracota" },
-  em_breve: { ponto: "bg-pedra", texto: "text-mineral/70" },
+  em_breve: { ponto: "bg-pedra", texto: "text-mineral/85" },
 } as const;
 
 /** Indicador de disponibilidade — nunca inventa status. */

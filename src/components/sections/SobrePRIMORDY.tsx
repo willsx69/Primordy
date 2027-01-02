@@ -3,11 +3,10 @@ import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Motivo } from "@/components/ui/Prancha";
-import { colecoes, totalKits } from "@/data/catalog";
+import { totalKits } from "@/data/catalog";
 import { siteConfig } from "@/config/site.config";
 
 const fatos = [
-  { rotulo: "Coleções catalogadas", valor: String(colecoes.length).padStart(2, "0") },
   { rotulo: "Kits no arquivo", valor: String(totalKits).padStart(2, "0") },
   { rotulo: "Atendimento", valor: "WhatsApp" },
   { rotulo: "Origem", valor: "Brasil" },
@@ -19,9 +18,10 @@ const fatos = [
  */
 export function SobrePRIMORDY() {
   return (
-    <section id="sobre" aria-label="Sobre a PRIMORDY" className="mt-16 scroll-mt-24 lg:mt-32">
+    <section id="sobre" aria-label="Sobre a PRIMORDY" className="secao-escura mt-16 scroll-mt-24 bg-mineral py-16 lg:mt-32 lg:py-24">
       <Container tamanho="ampla">
         <SectionHeading
+          escura
           numero="IV"
           rotulo="Sobre a PRIMORDY"
           titulo={
@@ -35,8 +35,8 @@ export function SobrePRIMORDY() {
         <div className="mt-12 grid items-start gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:gap-20">
           {/* Texto */}
           <Reveal>
-            <div className="max-w-[62ch] space-y-6 text-[16px] leading-[1.75] text-mineral/80">
-              <p className="first-letter:float-left first-letter:mr-3 first-letter:font-display first-letter:text-[64px] first-letter:leading-[0.85] first-letter:text-terracota">
+            <div className="max-w-[62ch] space-y-6 text-[17px] leading-[1.6] text-pergaminho/85">
+              <p className="first-letter:float-left first-letter:mr-3 first-letter:font-display first-letter:text-[64px] first-letter:leading-[0.85] first-letter:text-dourado">
                 A PRIMORDY nasceu do desejo de preservar histórias que o tempo
                 quase apagou. Cada peça que criamos — papelaria autoral, fichas
                 ilustradas, objetos colecionáveis — é um fragmento catalogado de
@@ -56,13 +56,13 @@ export function SobrePRIMORDY() {
               </p>
 
               {/* Destaque editorial */}
-              <figure className="mt-10 border-l-2 border-ambar/70 pl-6">
-                <blockquote className="font-display text-[26px] italic leading-snug text-ancestral sm:text-[30px]">
+              <figure className="mt-10 border-l-2 border-pergaminho/25 pl-6">
+                <blockquote className="font-display text-[26px] italic leading-snug text-pergaminho sm:text-[30px]">
                   “Cada coleção é um novo arquivo.
                   <br />
                   Cada detalhe, uma descoberta.”
                 </blockquote>
-                <figcaption className="catalogo mt-3 text-pedra">
+                <figcaption className="catalogo mt-3 text-dourado">
                   {siteConfig.marca.nome} — {siteConfig.marca.assinatura}
                 </figcaption>
               </figure>
@@ -71,35 +71,35 @@ export function SobrePRIMORDY() {
 
           {/* Ficha do acervo */}
           <Reveal delay={0.1}>
-            <div className="relative border border-pedra/50 bg-osso/50 p-6 sm:p-8">
+            <div className="relative border border-pergaminho/25 bg-pergaminho/10 p-6 sm:p-8">
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-2 border border-pedra/30"
+                className="pointer-events-none absolute inset-2 border border-pergaminho/15"
               />
 
               <div className="relative flex items-center justify-between">
-                <Eyebrow marcador>Registro da marca</Eyebrow>
+                <Eyebrow marcador escura>Registro da marca</Eyebrow>
                 <Motivo
                   motivo="bussola"
-                  className="size-12 text-terracota/60"
+                  className="size-12 text-dourado"
                 />
               </div>
 
-              <dl className="relative mt-6 divide-y divide-pedra/40">
+              <dl className="relative mt-6 divide-y divide-pergaminho/25">
                 {fatos.map((fato) => (
                   <div
                     key={fato.rotulo}
                     className="flex items-baseline justify-between gap-4 py-3.5"
                   >
-                    <dt className="catalogo text-pedra">{fato.rotulo}</dt>
-                    <dd className="font-display text-xl text-ancestral">
+                    <dt className="catalogo text-dourado">{fato.rotulo}</dt>
+                    <dd className="font-display text-xl text-pergaminho">
                       {fato.valor}
                     </dd>
                   </div>
                 ))}
               </dl>
 
-              <p className="relative mt-6 text-[13.5px] leading-relaxed text-mineral/60">
+              <p className="relative mt-6 text-[17px] leading-[1.6] text-pergaminho/85">
                 O catálogo completo — composições, tiragens e datas de
                 lançamento — é apresentado pelo atendimento. Consulte a
                 disponibilidade de qualquer peça e monte também o seu arquivo
@@ -107,8 +107,8 @@ export function SobrePRIMORDY() {
               </p>
 
               <a
-                href="#colecoes"
-                className="catalogo relative mt-4 inline-flex min-h-[44px] items-center gap-2 text-terracota transition-colors hover:text-ancestral"
+                href="/catalogo"
+                className="catalogo relative mt-4 inline-flex min-h-[44px] items-center gap-2 text-pergaminho transition-colors hover:text-dourado"
               >
                 Voltar ao catálogo
                 <span aria-hidden="true">↑</span>

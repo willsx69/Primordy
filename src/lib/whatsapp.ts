@@ -11,12 +11,13 @@ import { rotuloStatus } from "@/types/catalog";
 export interface DadosKitPersonalizado {
   nome: string;
   tema: string;
-  tipo?: string;
   itens: string[];
   quantidade: number;
-  coresEstilo?: string;
+  /** Cor institucional escolhida (nome). */
+  cor?: string;
+  /** Complemento livre de cores/estilo ("Ou descreva"). */
+  estilo?: string;
   observacoes?: string;
-  orcamento?: string;
   /** Kit do catálogo usado como ponto de partida (pré-seleção do modal). */
   kitReferencia?: { codigo: string; colecao: string; nome: string };
 }
@@ -58,8 +59,7 @@ function idKit(kit: Kit): string {
   return `${kit.colecao} · Kit ${kit.codigo}`;
 }
 
-/** Consulta de disponibilidade de um kit específico (botão do card). */
-export function mensagemDisponibilidade(kit: Kit): string {
+/** Consulta de disponibilidade de um kit específico (botão do card). */export function mensagemDisponibilidade(kit: Kit): string {
   const linhas = [
     `Olá! Gostaria de saber a disponibilidade do kit ${kit.nome} (${idKit(kit)}).`,
   ];
@@ -80,6 +80,24 @@ export function mensagemSolicitarKit(kit: Kit): string {
   ].join("\n");
 }
 
+/** Pedido direto de um kit (botão "Pedir no WhatsApp" do cartão). */
+export function mensagemPedirKit(nome: string): string {
+  return [
+    `Olá, PRIMORDY! Quero pedir o kit ${nome}.`,
+    "",
+    "(Enviado pelo site PRIMORDY)",
+  ].join("\n");
+}
+
+/** Pedido de orçamento de um serviço do catálogo (botão do cartão). */
+export function mensagemPedirServico(nome: string): string {
+  return [
+    `Olá, PRIMORDY! Quero um orçamento de ${nome.toLowerCase()}.`,
+    "",
+    "(Enviado pelo site PRIMORDY)",
+  ].join("\n");
+}
+
 /** Contato geral (header, footer, botão flutuante). */
 export function mensagemContatoGeral(): string {
   return [
@@ -91,10 +109,13 @@ export function mensagemContatoGeral(): string {
 
 /**
  * Solicitação de kit personalizado (formulário "Monte seu arquivo").
- * Remove automaticamente os campos opcionais não preenchidos.
+ * Um dado por linha, na ordem do protótipo: nome, tema, itens,
+ * quantidade, cor/estilo e observações — campos opcionais vazios
+ * recebem os padrões "A definir" / "Nenhuma".
  */
 export function mensagemKitPersonalizado(dados: DadosKitPersonalizado): string {
   const itens = dados.itens.filter(Boolean).join(", ");
+  const cores = [dados.cor, dados.estilo?.trim()].filter(Boolean).join(", ");
   const linhas: string[] = [
     "Olá, PRIMORDY! Gostaria de solicitar um orçamento de kit personalizado.",
     "",
@@ -106,13 +127,12 @@ export function mensagemKitPersonalizado(dados: DadosKitPersonalizado): string {
     linhas.push(
       `Kit de referência: ${dados.kitReferencia.nome} (${dados.kitReferencia.colecao} · Kit ${dados.kitReferencia.codigo})`,
     );
-  if (dados.tipo) linhas.push(`Tipo: ${dados.tipo}`);
-  if (itens) linhas.push(`Itens: ${itens}`);
-  if (dados.quantidade > 0)
-    linhas.push(`Quantidade: ${dados.quantidade} kit${dados.quantidade > 1 ? "s" : ""}`);
-  if (dados.coresEstilo) linhas.push(`Cores/estilo: ${dados.coresEstilo}`);
-  if (dados.observacoes) linhas.push(`Observações: ${dados.observacoes}`);
-  linhas.push("", `Orçamento: ${dados.orcamento ?? "A combinar."}`);
+  linhas.push(`Itens: ${itens}`);
+  linhas.push(
+    `Quantidade: ${dados.quantidade} kit${dados.quantidade > 1 ? "s" : ""}`,
+  );
+  linhas.push(`Cores / estilo: ${cores || "A definir"}`);
+  linhas.push(`Observações: ${dados.observacoes?.trim() || "Nenhuma"}`);
   linhas.push("", "(Enviado pelo site PRIMORDY)");
 
   return linhas.join("\n");
