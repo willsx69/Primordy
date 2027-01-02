@@ -20,7 +20,9 @@ export default function MonteSeuKitPage() {
   return (
     <>
       <Header />
-      <main id="conteudo" className="flex-1">
+      {/* Abertura — respiro sob o header fixo de 68px (68 + 48 = 116),
+          mesmo padrão de /catalogo; sem isso o título fica cortado. */}
+      <main id="conteudo" className="flex-1 pt-[116px]">
         <MonteSeuKit />
       </main>
       <Footer />
